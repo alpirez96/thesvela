@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { getProduct, type Product } from "./product";
+import { getProduct, LANTERN, type Product } from "./product";
 import { isSaleCurrency, unitPriceIn, type RateInfo, type SaleCurrency } from "./pricing";
 
 /** What is stored and sent to the server: ids and quantities only. */
@@ -36,6 +36,11 @@ interface CartContextValue {
   /** Unit price of any product in the active currency. */
   priceOf: (product: Product) => number;
   add: (id: string, qty: number) => void;
+  /**
+   * RESERVE: put one unit in the bag (unless that product is already in it)
+   * and open the bag drawer.
+   */
+  reserve: (id?: string) => void;
   setQty: (id: string, qty: number) => void;
   remove: (id: string) => void;
   clear: () => void;
@@ -133,6 +138,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     );
   }, []);
 
+  const reserve = useCallback((id: string = LANTERN.id) => {
+    if (!getProduct(id)) return;
+    setLines((ls) => (ls.some((l) => l.id === id) ? ls : [...ls, { id, qty: 1 }]));
+    setOpen(true);
+  }, []);
+
   const remove = useCallback((id: string) => setLines((ls) => ls.filter((l) => l.id !== id)), []);
   const clear = useCallback(() => setLines([]), []);
   const open = useCallback(() => setOpen(true), []);
@@ -161,6 +172,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       tryAvailable,
       priceOf,
       add,
+      reserve,
       setQty,
       remove,
       clear,
@@ -168,7 +180,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       open,
       close,
     };
-  }, [lines, ready, isOpen, wanted, rate, setCurrency, add, setQty, remove, clear, open, close]);
+  }, [lines, ready, isOpen, wanted, rate, setCurrency, add, reserve, setQty, remove, clear, open, close]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -27,7 +27,7 @@ const SECTION_COUNT = 5;
  * abyss and only shows the logo and the bag pill.
  */
 export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
-  const { count, ready, open } = useCart();
+  const { count, ready, open, reserve } = useCart();
   const [theme, setTheme] = useState<Theme>("abyss");
   const [idx, setIdx] = useState(1);
   const railRef = useRef<HTMLDivElement>(null);
@@ -72,7 +72,6 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
   } as React.CSSProperties;
 
   const hasBag = ready && count > 0;
-  const buyHref = home ? "#buy" : "/#buy";
 
   return (
     <div style={vars} data-chrome-theme={theme}>
@@ -93,22 +92,17 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
         )}
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, pointerEvents: "auto" }}>
-          {hasBag ? (
-            <button
-              type="button"
-              className="sv-pill"
-              data-cursor="grow"
-              onClick={open}
-              aria-label={`Open bag, ${count} item${count === 1 ? "" : "s"}`}
-            >
-              <span style={{ marginRight: "-0.14em" }}>RESERVE</span>
-              <span className="sv-pill__count">({count})</span>
-            </button>
-          ) : (
-            <a href={buyHref} className="sv-pill" data-cursor="grow">
-              <span style={{ marginRight: "-0.14em" }}>RESERVE</span>
-            </a>
-          )}
+          <button
+            type="button"
+            className="sv-pill"
+            data-cursor="grow"
+            onClick={() => (hasBag ? open() : reserve())}
+            aria-label={hasBag ? `Open bag, ${count} item${count === 1 ? "" : "s"}` : "Reserve the lantern — adds one to your bag"}
+            aria-haspopup="dialog"
+          >
+            <span style={{ marginRight: "-0.14em" }}>RESERVE</span>
+            {hasBag && <span className="sv-pill__count">({count})</span>}
+          </button>
         </div>
       </header>
 
