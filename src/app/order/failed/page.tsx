@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
+import { CheckoutSteps } from "@/components/commerce/CheckoutSteps";
 import { Arrow, SectionLabel } from "@/components/commerce/Primitives";
 import { isOrderId } from "@/lib/order";
 
@@ -53,6 +54,7 @@ export default async function OrderFailedPage({ searchParams }: { searchParams: 
       <SiteChrome mode="page" />
       <main className="order order--failed" id="top">
         <div className="order__inner">
+          <CheckoutSteps current="payment" status="error" editBag detailsHref="/checkout" className="order__steps" />
           <SectionLabel num="(×)">CHECKOUT</SectionLabel>
           <h1 className="sv-display order__title">
             PAYMENT <span className="sv-tail">not completed.</span>

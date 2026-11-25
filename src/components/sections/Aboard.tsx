@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ReserveButton } from "./ReserveButton";
 
 interface Case {
   cat: string;
@@ -226,7 +227,6 @@ export function Aboard() {
 
     const down = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
-      if ((e.target as Element | null)?.closest?.("button")) return;
       dragged = false;
       cancelAnimationFrame(slideRaf.current);
       drag = { x: e.clientX, sl: tr.scrollLeft, moved: false, last: e.clientX, t: performance.now(), v: 0 };
@@ -252,6 +252,8 @@ export function Aboard() {
       drag = null;
       tr.style.cursor = "";
       dragged = d.moved;
+      // The click (if any) follows this pointerup synchronously; forget the drag after it.
+      if (dragged) window.setTimeout(() => (dragged = false), 0);
       const w = trackStep();
       if (w) {
         const fling = clamp(-d.v * 1.2, -1, 1);
@@ -262,8 +264,10 @@ export function Aboard() {
         tr.style.scrollSnapType = "";
       }
     };
+    // A drag must not activate the RESERVE button (or anything else) it started or ended on.
+    // Keyboard activations (detail 0) always go through.
     const click = (e: MouseEvent) => {
-      if (dragged) {
+      if (dragged && e.detail !== 0) {
         e.preventDefault();
         e.stopPropagation();
         dragged = false;
@@ -360,9 +364,12 @@ export function Aboard() {
               </span>
               <h3 className="aboard__name">{c.t}</h3>
               <p className="aboard__desc">{c.d}</p>
-              <a href="#buy" className="sv-btn sv-btn--outline aboard__reserve" data-cursor="grow">
+              <ReserveButton
+                className="sv-btn sv-btn--outline aboard__reserve"
+                label={`Reserve the lantern — ${c.t.replace("\n", " ").toLowerCase()}`}
+              >
                 RESERVE<span aria-hidden="true">→</span>
-              </a>
+              </ReserveButton>
             </div>
             <div className="aboard__media">
               <Image

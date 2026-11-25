@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
+import { CheckoutSteps } from "@/components/commerce/CheckoutSteps";
 import { ClearBag } from "@/components/commerce/ClearBag";
 import { SectionLabel } from "@/components/commerce/Primitives";
 import { isOrderId } from "@/lib/order";
@@ -23,6 +24,7 @@ export default async function OrderSuccessPage({ searchParams }: { searchParams:
       {order && <ClearBag />}
       <main className="order order--success" id="top">
         <div className="order__inner">
+          <CheckoutSteps current="confirmation" status="complete" className="order__steps" />
           <SectionLabel num="(✓)">ORDER CONFIRMED</SectionLabel>
           <h1 className="sv-display order__title">
             THANK YOU <span className="sv-tail">see you at sea.</span>

@@ -1,5 +1,6 @@
 import { Arrow } from "./Arrow";
 import { HeroFilm } from "./HeroFilm";
+import { ReserveButton } from "./ReserveButton";
 
 const GRID_COLUMNS = 8;
 
@@ -36,10 +37,10 @@ export function Hero() {
           hours from a single charge.
         </p>
         <div className="hero__ctas">
-          <a href="#buy" className="sv-btn sv-btn--primary" data-cursor="grow">
+          <ReserveButton className="sv-btn sv-btn--primary">
             RESERVE THE LANTERN
             <Arrow />
-          </a>
+          </ReserveButton>
           <a href="#use" className="hero__more" data-cursor="grow">
             WAYS TO USE ↓
           </a>

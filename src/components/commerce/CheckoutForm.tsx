@@ -250,14 +250,14 @@ export function CheckoutForm() {
     <form className="checkout__grid" onSubmit={onSubmit} noValidate aria-busy={submitting || undefined}>
       <div className="checkout__form">
         <div className="checkout__group" role="group" aria-labelledby="co-contact">
-          <SectionLabel as="h2" num="(01)" id="co-contact">
+          <SectionLabel as="h2" num="(02.1)" id="co-contact">
             CONTACT
           </SectionLabel>
           <div className="checkout__fields">{CONTACT.map(renderField)}</div>
         </div>
 
         <div className="checkout__group" role="group" aria-labelledby="co-delivery">
-          <SectionLabel as="h2" num="(02)" id="co-delivery">
+          <SectionLabel as="h2" num="(02.2)" id="co-delivery">
             DELIVERY
           </SectionLabel>
           <div className="checkout__fields">
@@ -309,8 +309,8 @@ export function CheckoutForm() {
       </div>
 
       <aside className="checkout__summary" aria-labelledby="co-summary">
-        <SectionLabel as="h2" num="(03)" id="co-summary">
-          YOUR ORDER
+        <SectionLabel as="h2" num="(01)" id="co-summary">
+          YOUR BAG
         </SectionLabel>
 
         <ul className="checkout__items">
@@ -359,7 +359,21 @@ export function CheckoutForm() {
         <p className="checkout__alert" role="alert">
           {formError}
         </p>
-        <p className="checkout__note">You will be redirected to iyzico&rsquo;s secure payment page.</p>
+        <div className="checkout__next">
+          <p className="checkout__next-step">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+              <rect x="0.5" y="5.5" width="9" height="6" rx="1" />
+              <path d="M2.5 5.5V3.5a2.5 2.5 0 0 1 5 0v2" />
+            </svg>
+            <span>
+              NEXT · <span className="mono">03</span> PAYMENT ON IYZICO
+            </span>
+          </p>
+          <p className="checkout__note">
+            You will be redirected to iyzico&rsquo;s secure payment page to pay by card, then brought back to SVELA for
+            your confirmation.
+          </p>
+        </div>
       </aside>
     </form>
   );

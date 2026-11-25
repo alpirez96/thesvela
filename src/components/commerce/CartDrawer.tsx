@@ -18,7 +18,7 @@ const FOCUSABLE =
  * kept inside while open and returned to the opener on close.
  */
 export function CartDrawer() {
-  const { ready, items, subtotal, currency, setQty, remove, isOpen, close } = useCart();
+  const { ready, items, count, subtotal, currency, setQty, remove, isOpen, close } = useCart();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnRef = useRef<HTMLElement | null>(null);
@@ -87,14 +87,22 @@ export function CartDrawer() {
     requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
   };
 
+  const empty = items.length === 0;
+
   return (
     <div className="bag" data-open={open ? "true" : "false"} inert={!open}>
       <div className="bag__scrim" onClick={close} aria-hidden="true" />
 
       <div ref={panelRef} className="bag__panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
         <div className="bag__head">
-          <SectionLabel as="h2" num="(BAG)" id="bag-title" className="bag__title">
-            YOUR BAG
+          <SectionLabel num="(BAG)" className="bag__label">
+            {empty ? (
+              "EMPTY"
+            ) : (
+              <>
+                <span className="mono">{String(count).padStart(2, "0")}</span> {count === 1 ? "LANTERN" : "LANTERNS"}
+              </>
+            )}
           </SectionLabel>
           <button ref={closeRef} type="button" className="bag__close" onClick={close} aria-label="Close bag" data-cursor="grow">
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
@@ -103,16 +111,20 @@ export function CartDrawer() {
           </button>
         </div>
 
-        {items.length === 0 ? (
-          <div className="bag__empty">
-            <p className="bag__empty-text">Your bag is empty.</p>
-            <Link href="/#buy" className="sv-btn sv-btn--outline" onClick={close} data-cursor="grow">
-              SEE THE LANTERN
-            </Link>
-          </div>
-        ) : (
-          <>
-            <ul className="bag__items" aria-label="Items in your bag">
+        <div className="bag__body">
+          <h2 id="bag-title" className="bag__display">
+            YOUR <span className="sv-tail">{empty ? "bag." : "reservation."}</span>
+          </h2>
+
+          {empty ? (
+            <div className="bag__empty">
+              <p className="bag__empty-text">Your bag is empty.</p>
+              <Link href="/#buy" className="sv-btn sv-btn--outline" onClick={close} data-cursor="grow">
+                SEE THE LANTERN
+              </Link>
+            </div>
+          ) : (
+            <ul className={items.length === 1 ? "bag__items bag__items--solo" : "bag__items"} aria-label="Items in your bag">
               {items.map((item) => {
                 const { product, qty } = item;
                 const atMin = qty <= 1;
@@ -120,7 +132,7 @@ export function CartDrawer() {
                 return (
                   <li key={item.id} className="bag__item">
                     <div className="bag__thumb">
-                      <Image src={product.image} alt="" width={176} height={220} sizes="88px" />
+                      <Image src={product.image} alt="" width={240} height={300} sizes="(max-width: 480px) 96px, 120px" />
                     </div>
                     <div className="bag__info">
                       <p className="bag__name">{product.name}</p>
@@ -170,27 +182,43 @@ export function CartDrawer() {
                 );
               })}
             </ul>
+          )}
+        </div>
 
-            <div className="bag__foot">
-              <CurrencySwitch showRate className="bag__cur" />
-              <div className="bag__total">
-                <span className="bag__total-label">TOTAL</span>
-                <span className="bag__total-value">{formatPrice(subtotal, currency)}</span>
-              </div>
-              <p className="bag__vat">INCL. VAT</p>
-              <Link href="/checkout" className="sv-btn sv-btn--primary bag__buy" onClick={close} data-cursor="grow">
-                BUY NOW
-                <Arrow />
-              </Link>
-              <p className="bag__secure">
+        {!empty && (
+          <div className="bag__foot">
+            <CurrencySwitch showRate className="bag__cur" />
+            <div className="bag__total">
+              <span className="bag__total-label">TOTAL</span>
+              <span className="bag__total-value">{formatPrice(subtotal, currency)}</span>
+            </div>
+            <p className="bag__vat">INCL. VAT</p>
+            <Link href="/checkout" className="sv-btn sv-btn--primary bag__buy" onClick={close} data-cursor="grow">
+              COMPLETE PURCHASE
+              <Arrow />
+            </Link>
+            <button type="button" className="bag__continue" onClick={close} data-cursor="grow">
+              CONTINUE BROWSING
+            </button>
+            <ul className="bag__assure">
+              <li>
                 <svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
                   <rect x="0.5" y="5.5" width="9" height="6" rx="1" />
                   <path d="M2.5 5.5V3.5a2.5 2.5 0 0 1 5 0v2" />
                 </svg>
                 SECURE PAYMENT · IYZICO
-              </p>
-            </div>
-          </>
+              </li>
+              <li>
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+                  <path d="M1 3.5L6 1l5 2.5v5L6 11 1 8.5z" />
+                  <path d="M1 3.5L6 6l5-2.5M6 6v5" />
+                </svg>
+                <span>
+                  DISPATCH WITHIN <span className="mono">3</span> WORKING DAYS
+                </span>
+              </li>
+            </ul>
+          </div>
         )}
       </div>
     </div>

@@ -6,9 +6,21 @@ import { useCart } from "@/lib/cart";
 
 type Theme = "abyss" | "linen";
 
-const THEMES: Record<Theme, { fg: string; accent: string; rail: string }> = {
-  abyss: { fg: "#F9F7F2", accent: "#C9992F", rail: "rgba(249,247,242,0.16)" },
-  linen: { fg: "#0E141B", accent: "#A97B2E", rail: "rgba(14,20,27,0.14)" },
+const THEMES: Record<Theme, { fg: string; accent: string; rail: string; bar: string; barLine: string }> = {
+  abyss: {
+    fg: "#F9F7F2",
+    accent: "#C9992F",
+    rail: "rgba(249,247,242,0.16)",
+    bar: "rgba(11,17,23,0.78)",
+    barLine: "rgba(249,247,242,0.08)",
+  },
+  linen: {
+    fg: "#0E141B",
+    accent: "#A97B2E",
+    rail: "rgba(14,20,27,0.14)",
+    bar: "rgba(236,228,212,0.82)",
+    barLine: "rgba(14,20,27,0.08)",
+  },
 };
 
 const NAV = [
@@ -30,6 +42,7 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
   const { count, ready, open, reserve } = useCart();
   const [theme, setTheme] = useState<Theme>("abyss");
   const [idx, setIdx] = useState(1);
+  const [scrolled, setScrolled] = useState(mode !== "home");
   const railRef = useRef<HTMLDivElement>(null);
   const home = mode === "home";
 
@@ -38,6 +51,9 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
     let raf = 0;
     const update = () => {
       raf = 0;
+      // Once the page leaves the top of the hero the header gets its own bar,
+      // so the nav never sits on top of section content.
+      setScrolled(window.scrollY > 24);
       const secs = document.querySelectorAll<HTMLElement>("section[data-idx]");
       let cur: HTMLElement | undefined = secs[0];
       secs.forEach((s) => {
@@ -69,13 +85,15 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
     "--chrome-fg": th.fg,
     "--chrome-accent": th.accent,
     "--chrome-rail": th.rail,
+    "--chrome-bar": th.bar,
+    "--chrome-bar-line": th.barLine,
   } as React.CSSProperties;
 
   const hasBag = ready && count > 0;
 
   return (
     <div style={vars} data-chrome-theme={theme}>
-      <header className="sv-header">
+      <header className="sv-header" data-scrolled={scrolled ? "true" : undefined}>
         <Link href={home ? "#top" : "/"} className="sv-header__logo" data-cursor="grow" aria-label="SVELA — home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/svela/logo-wordmark.png" alt="SVELA" width={701} height={110} />
