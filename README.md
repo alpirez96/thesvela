@@ -33,6 +33,7 @@ npm run dev                  # http://localhost:3000
 | `IYZICO_BASE_URL` | Test: `https://sandbox-api.iyzipay.com` · Canlı: `https://api.iyzipay.com` |
 | `NEXT_PUBLIC_SITE_URL` | `https://thesvela-ten.vercel.app` (iyzico dönüş adresi bundan üretilir; özel alan adına geçince güncelleyin). Vercel'de **yalnızca Production** ortamına tanımlayın — önizlemeler kendi `VERCEL_URL` adreslerini kullanır. |
 | `EUR_TRY_FALLBACK_RATE` | (opsiyonel) TCMB ve ECB'ye ulaşılamazsa kullanılacak kur, ör. `55.30` |
+| `EUR_TRY_FALLBACK_DATE` | yedek kurun tarihi (YYYY-AA-GG); 3 günden eskiyse yedek kur kullanılmaz, TRY kapanır |
 | `RESEND_API_KEY` | (opsiyonel) iletişim formu e-postaları için |
 | `ENQUIRY_TO_EMAIL` | (opsiyonel) iletişim formunun gideceği adres |
 | `ENQUIRY_FROM_EMAIL` | (opsiyonel) gönderici, ör. `SVELA <hello@thesvela.com>` |
