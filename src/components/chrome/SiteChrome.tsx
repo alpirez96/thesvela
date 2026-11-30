@@ -43,6 +43,7 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
   const [theme, setTheme] = useState<Theme>("abyss");
   const [idx, setIdx] = useState(1);
   const [scrolled, setScrolled] = useState(mode !== "home");
+  const [atFooter, setAtFooter] = useState(false);
   const railRef = useRef<HTMLDivElement>(null);
   const home = mode === "home";
 
@@ -54,6 +55,9 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
       // Once the page leaves the top of the hero the header gets its own bar,
       // so the nav never sits on top of section content.
       setScrolled(window.scrollY > 24);
+      // Hide the fixed rail + counter once the footer comes up, so they never sit on it.
+      const foot = document.querySelector(".sv-foot");
+      setAtFooter(!!foot && foot.getBoundingClientRect().top < window.innerHeight - 40);
       const secs = document.querySelectorAll<HTMLElement>("section[data-idx]");
       let cur: HTMLElement | undefined = secs[0];
       secs.forEach((s) => {
@@ -139,10 +143,10 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
 
       {home && (
         <>
-          <div className="sv-rail" aria-hidden="true">
+          <div className="sv-rail" aria-hidden="true" data-hidden={atFooter ? "true" : undefined}>
             <div ref={railRef} className="sv-rail__fill" />
           </div>
-          <div className="sv-counter" aria-hidden="true">
+          <div className="sv-counter" aria-hidden="true" data-hidden={atFooter ? "true" : undefined}>
             0{idx} / 0{SECTION_COUNT}
           </div>
         </>

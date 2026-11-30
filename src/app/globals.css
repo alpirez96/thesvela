@@ -475,6 +475,18 @@ select.sv-in option {
   transition: color 400ms;
 }
 
+.sv-rail,
+.sv-counter {
+  transition:
+    color 400ms,
+    background 400ms,
+    opacity 300ms var(--ease);
+}
+.sv-rail[data-hidden],
+.sv-counter[data-hidden] {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
