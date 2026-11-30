@@ -1172,3 +1172,15 @@
     animation: none;
   }
 }
+
+/* Title and ‹ › controls share one row */
+.aboard__head {
+  align-items: flex-end;
+}
+.aboard__head .aboard__title {
+  margin: 0;
+  padding: 0;
+}
+.aboard__head .aboard__controls {
+  padding-bottom: clamp(6px, 1vw, 16px);
+}

@@ -302,6 +302,9 @@ export function Aboard() {
   return (
     <section id="aboard" className="aboard" data-idx="3" data-theme="abyss" aria-labelledby="aboard-title">
       <div className="aboard__head">
+        <h2 id="aboard-title" className="sv-display aboard__title">
+          FROM BOW <span className="sv-tail">to stern</span>
+        </h2>
         <div className="aboard__controls">
           <span className="aboard__count" aria-live="polite">
             <span className="sr-only">Place </span>
@@ -330,9 +333,6 @@ export function Aboard() {
         </div>
       </div>
 
-      <h2 id="aboard-title" className="sv-display aboard__title">
-        FROM BOW <span className="sv-tail">to stern</span>
-      </h2>
 
       <div
         id="aboard-track"
