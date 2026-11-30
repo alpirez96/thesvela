@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ReserveButton } from "./ReserveButton";
 
-interface Case {
+export interface Case {
   cat: string;
   t: string;
   d: string;
@@ -16,7 +16,7 @@ interface Case {
   fit?: "contain";
 }
 
-const CASES: Case[] = [
+export const CASES: Case[] = [
   {
     cat: "WINCH",
     t: "ON THE\nWINCH",

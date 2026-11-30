@@ -1,5 +1,6 @@
 import { SiteChrome } from "@/components/chrome/SiteChrome";
-import { Aboard } from "@/components/sections/Aboard";
+// Aboard section: expanding cards. To go back to the drag carousel, render <Aboard /> instead.
+import { AboardCards as Aboard } from "@/components/sections/AboardCards";
 import { Close } from "@/components/sections/Close";
 import { Hero } from "@/components/sections/Hero";
 import { Lantern } from "@/components/sections/Lantern";
