@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { legalHref } from "@/lib/company";
 import { CurrencySwitch } from "@/components/chrome/CurrencySwitch";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
@@ -67,6 +68,7 @@ export function CheckoutForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
+  const [consent, setConsent] = useState(false);
   /** A server total the buyer has been shown after a rate change. */
   const [quoted, setQuoted] = useState<number | null>(null);
   const dirty = useRef(false);
@@ -139,6 +141,11 @@ export function CheckoutForm() {
       return;
     }
     if (lines.length === 0) return;
+    if (!consent) {
+      setFormError("Please accept the Pre-Information Form and the Distance Sales Agreement to continue.");
+      document.getElementById("co-consent")?.focus();
+      return;
+    }
 
     setFormError("");
     setSubmitting(true);
@@ -146,7 +153,7 @@ export function CheckoutForm() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ lines, currency, buyer: check.values }),
+        body: JSON.stringify({ lines, currency, buyer: check.values, consent }),
       });
       const data = (await res.json().catch(() => null)) as {
         paymentPageUrl?: unknown;
@@ -356,6 +363,39 @@ export function CheckoutForm() {
         {currency === "TRY" && (
           <p className="checkout__fx">TRY price indexed to EUR at today&rsquo;s {rateSource} rate.</p>
         )}
+
+        <div className="checkout__consent">
+          <input
+            id="co-consent"
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => {
+              setConsent(e.target.checked);
+              if (formError) setFormError("");
+            }}
+            aria-invalid={submitted && !consent ? true : undefined}
+            disabled={submitting}
+          />
+          <label htmlFor="co-consent">
+            I have read and accept the{" "}
+            <a href={legalHref("on-bilgilendirme-formu")} target="_blank" rel="noopener">
+              Pre-Information Form
+            </a>{" "}
+            and the{" "}
+            <a href={legalHref("mesafeli-satis-sozlesmesi")} target="_blank" rel="noopener">
+              Distance Sales Agreement
+            </a>
+            , and I have noted the{" "}
+            <a href={legalHref("iptal-ve-iade")} target="_blank" rel="noopener">
+              Cancellation &amp; Returns
+            </a>{" "}
+            and{" "}
+            <a href={legalHref("gizlilik-ve-kvkk")} target="_blank" rel="noopener">
+              Privacy &amp; KVKK
+            </a>{" "}
+            notices.
+          </label>
+        </div>
 
         <button type="submit" className="sv-btn sv-btn--primary checkout__pay" disabled={submitting} data-cursor="grow">
           {submitting ? "REDIRECTING…" : "PROCEED TO PAYMENT"}

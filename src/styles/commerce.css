@@ -999,3 +999,31 @@
   align-items: center;
   gap: 16px;
 }
+
+/* Contract consent (Mesafeli Sözleşmeler Yönetmeliği) */
+.checkout__consent {
+  margin: 22px 0 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--body);
+}
+.checkout__consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--brass);
+  cursor: pointer;
+}
+.checkout__consent input[aria-invalid="true"] {
+  outline: 1px solid var(--brass-pale);
+  outline-offset: 2px;
+}
+.checkout__consent a {
+  color: var(--brass-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

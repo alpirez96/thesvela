@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { CheckoutSteps } from "@/components/commerce/CheckoutSteps";
 import { ClearBag } from "@/components/commerce/ClearBag";
 import { SectionLabel } from "@/components/commerce/Primitives";
@@ -41,6 +42,7 @@ export default async function OrderSuccessPage({ searchParams }: { searchParams:
             </div>
           </div>
         </main>
+        <SiteFooter />
       </>
     );
   }
@@ -72,6 +74,7 @@ export default async function OrderSuccessPage({ searchParams }: { searchParams:
           </div>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

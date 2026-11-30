@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { CheckoutForm } from "@/components/commerce/CheckoutForm";
 import { CheckoutSteps } from "@/components/commerce/CheckoutSteps";
 
@@ -21,6 +22,7 @@ export default function CheckoutPage() {
           <CheckoutForm />
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

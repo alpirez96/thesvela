@@ -184,10 +184,6 @@ export function Close() {
         </div>
       </div>
 
-      <footer className="close__foot">
-        <span>IP67 · CE · ROHS · MARINE INGRESS STANDARD</span>
-        <span>© 2026 SVELA · THESVELA.COM</span>
-      </footer>
     </section>
   );
 }

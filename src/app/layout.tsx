@@ -5,6 +5,7 @@ import { CartDrawer } from "@/components/commerce/CartDrawer";
 import "./globals.css";
 import "@/styles/landing.css";
 import "@/styles/commerce.css";
+import "@/styles/legal.css";
 
 const jost = Jost({
   subsets: ["latin", "latin-ext"],

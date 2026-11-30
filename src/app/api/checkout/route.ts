@@ -75,7 +75,12 @@ export async function POST(req: Request): Promise<Response> {
     return json(400, { error: "Invalid request." });
   }
   if (!payload || typeof payload !== "object") return json(400, { error: "Invalid request." });
-  const { lines: rawLines, buyer: rawBuyer, currency: rawCurrency } = payload as Record<string, unknown>;
+  const { lines: rawLines, buyer: rawBuyer, currency: rawCurrency, consent } = payload as Record<string, unknown>;
+  // Mesafeli Sözleşmeler Yönetmeliği: the buyer must confirm the pre-information
+  // form and the distance sales agreement before paying.
+  if (consent !== true) {
+    return json(400, { error: "Please accept the Pre-Information Form and the Distance Sales Agreement." });
+  }
 
   /* ── Validate ── */
   const parsed = parseLines(rawLines);

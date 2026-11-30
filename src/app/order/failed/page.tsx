@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteChrome } from "@/components/chrome/SiteChrome";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 import { CheckoutSteps } from "@/components/commerce/CheckoutSteps";
 import { Arrow, SectionLabel } from "@/components/commerce/Primitives";
 import { isOrderId } from "@/lib/order";
@@ -69,6 +70,7 @@ export default async function OrderFailedPage({ searchParams }: { searchParams: 
           </div>
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { SiteChrome } from "@/components/chrome/SiteChrome";
+import { SiteFooter } from "@/components/chrome/SiteFooter";
 // Aboard section: expanding cards. To go back to the drag carousel, render <Aboard /> instead.
 import { AboardCards as Aboard } from "@/components/sections/AboardCards";
 import { Close } from "@/components/sections/Close";
@@ -17,6 +18,7 @@ export default function Home() {
         <Lantern />
         <Close />
       </main>
+      <SiteFooter />
     </>
   );
 }
