@@ -8,13 +8,7 @@ import { formatPrice } from "@/lib/format";
 import { LANTERN } from "@/lib/product";
 import { Arrow } from "./Arrow";
 
-const SHOTS = [
-  "/svela/m/main.jpg",
-  "/svela/m/boxes.jpg",
-  "/svela/m/deck-night.jpg",
-  "/svela/m/hang-quad.jpg",
-  "/svela/m/table-coffee.jpg",
-];
+const SHOT = "/svela/m/main.jpg";
 
 const SPECS = [
   { k: "FINISH", v: "Brushed marine steel" },
@@ -32,7 +26,6 @@ const OPEN_BAG_MS = 500;
 export function Lantern() {
   const { add, open, currency, priceOf } = useCart();
   const [qty, setQty] = useState(1);
-  const [shot, setShot] = useState(0);
   const [added, setAdded] = useState(false);
   const addedT = useRef<number | undefined>(undefined);
   const openT = useRef<number | undefined>(undefined);
@@ -68,30 +61,15 @@ export function Lantern() {
         <div className="lantern__gallery">
           <div className="lantern__stage">
             <div className="lantern__blur" aria-hidden="true">
-              <Image src={SHOTS[shot]} alt="" fill sizes="240px" className="lantern__blur-img" />
+              <Image src={SHOT} alt="" fill sizes="240px" className="lantern__blur-img" />
             </div>
             <Image
-              src={SHOTS[shot]}
-              alt="SVELA lantern"
+              src={SHOT}
+              alt="SVELA lantern in its box on deck"
               fill
               sizes="(max-width: 860px) 100vw, 50vw"
               className="lantern__shot"
             />
-          </div>
-          <div className="lantern__thumbs">
-            {SHOTS.map((src, k) => (
-              <button
-                key={src}
-                type="button"
-                className="lantern__thumb"
-                data-cursor="grow"
-                onClick={() => setShot(k)}
-                aria-label={`Show image ${k + 1} of ${SHOTS.length}`}
-                aria-pressed={k === shot}
-              >
-                <Image src={src} alt="" fill sizes="(max-width: 860px) 25vw, 12vw" />
-              </button>
-            ))}
           </div>
         </div>
 

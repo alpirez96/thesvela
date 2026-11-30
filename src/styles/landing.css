@@ -615,11 +615,6 @@
 .lantern__shot {
   object-fit: contain;
 }
-.lantern__thumbs {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-}
 .lantern__thumb {
   position: relative;
   aspect-ratio: 1;
@@ -634,15 +629,9 @@
     opacity 180ms,
     border-color 180ms;
 }
-.lantern__thumb:hover {
-  opacity: 1;
-}
 .lantern__thumb[aria-pressed="true"] {
   border-color: var(--brass);
   opacity: 1;
-}
-.lantern__thumb img {
-  object-fit: cover;
 }
 
 .lantern__info {
