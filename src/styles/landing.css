@@ -953,8 +953,10 @@
   border-radius: 5px;
   border: 1px solid rgba(249, 247, 242, 0.08);
   background: var(--tint, var(--deep));
+  /* Isolate each card so a resize repaints only itself */
+  contain: layout paint;
   transition:
-    flex-grow 900ms var(--ease),
+    flex-grow 650ms var(--ease),
     border-color 400ms var(--ease),
     opacity 900ms ease-out var(--d, 0ms),
     transform 1100ms var(--ease) var(--d, 0ms);
@@ -969,38 +971,42 @@
   border-color: rgba(201, 153, 47, 0.45);
 }
 
+/* Photos carry no filters or scale animation: dimming is an overlay whose
+   opacity the compositor animates, so widening a card stays smooth. */
 .xc__img {
   object-fit: cover;
-  transform: scale(1.06);
-  filter: brightness(0.55) saturate(0.85);
-  transition:
-    transform 1200ms var(--ease),
-    filter 700ms var(--ease);
 }
-.xc__card:hover .xc__img,
-.xc__card[data-open] .xc__img {
-  filter: brightness(0.85) saturate(1);
+/* Whole-frame photos: the cropped cover shows while closed, the uncropped
+   frame (over the card's own colour) fades in when open. Opacity only. */
+.xc__img--back {
+  transition: opacity 450ms var(--ease);
 }
-.xc__card[data-open] .xc__img {
-  transform: scale(1);
-  filter: brightness(1) saturate(1);
-}
-/* Whole-frame photo: blurred cover behind, the uncropped frame fades in when open */
 .xc__card[data-open] .xc__img--back {
-  filter: blur(26px) brightness(0.42);
-  transform: scale(1.15);
+  opacity: 0;
 }
 .xc__img--whole {
   object-fit: contain;
   opacity: 0;
-  transform: none;
-  filter: none;
-  transition: opacity 700ms var(--ease) 200ms;
+  transition: opacity 450ms var(--ease) 150ms;
 }
 .xc__card[data-open] .xc__img--whole {
   opacity: 1;
-  transform: none;
-  filter: none;
+}
+/* Dim layer over closed cards */
+.xc__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(11, 17, 23, 0.48);
+  opacity: 1;
+  transition: opacity 500ms var(--ease);
+}
+.xc__card:hover::after {
+  opacity: 0.55;
+}
+.xc__card[data-open]::after {
+  opacity: 0;
 }
 
 .xc__shade {
@@ -1041,7 +1047,6 @@
   letter-spacing: 0.08em;
   white-space: nowrap;
   color: var(--linen);
-  text-shadow: 0 2px 24px rgba(11, 17, 23, 0.6);
   transition: color 400ms var(--ease);
 }
 .xc__card:hover .xc__tab-name {
