@@ -43,16 +43,43 @@ export function AboardCards() {
 
   useEffect(() => () => clearTimeout(hoverT.current), []);
 
-  const go = useCallback((i: number) => setActive(((i % N) + N) % N), []);
+  // While a card is widening, hover may not retarget it: neighbours slide
+  // under a still pointer, and switching mid-animation reads as a stutter.
+  const SETTLE_MS = 720;
+  const busyUntil = useRef(0);
+  const hovered = useRef<number | null>(null);
 
-  // Hover opens a panel on fine pointers only, after a short pause so a
-  // pointer sweeping across the row doesn't make every panel flicker open.
+  const open = useCallback((i: number) => {
+    const k = ((i % N) + N) % N;
+    busyUntil.current = performance.now() + SETTLE_MS;
+    setActive(k);
+  }, []);
+  const go = open;
+
+  // Hover intent (fine pointers only): open the card the pointer rests on,
+  // once any running animation has settled.
+  const schedule = (delay: number) => {
+    clearTimeout(hoverT.current);
+    hoverT.current = setTimeout(() => {
+      const k = hovered.current;
+      if (k === null) return;
+      const wait = busyUntil.current - performance.now();
+      if (wait > 0) return schedule(wait + 40);
+      setActive((cur) => {
+        if (cur !== k) busyUntil.current = performance.now() + SETTLE_MS;
+        return k;
+      });
+    }, delay);
+  };
   const onHover = (i: number) => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    clearTimeout(hoverT.current);
-    hoverT.current = setTimeout(() => setActive(i), 140);
+    hovered.current = i;
+    schedule(180);
   };
-  const cancelHover = () => clearTimeout(hoverT.current);
+  const cancelHover = () => {
+    hovered.current = null;
+    clearTimeout(hoverT.current);
+  };
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
