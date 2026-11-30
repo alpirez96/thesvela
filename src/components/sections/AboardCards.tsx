@@ -67,11 +67,6 @@ export function AboardCards() {
   return (
     <section id="aboard" className="aboard aboard--cards" data-idx="3" data-theme="abyss" aria-labelledby="aboard-title">
       <div className="aboard__head">
-        <div className="sv-label">
-          <span className="sv-label__rule" aria-hidden="true" />
-          <span className="sv-label__num">(03)</span>
-          <span className="sv-label__text">WHERE IT BELONGS</span>
-        </div>
         <div className="aboard__controls">
           <span className="aboard__count" aria-live="polite">
             <span className="sr-only">Place </span>

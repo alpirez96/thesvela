@@ -37,12 +37,6 @@ export function WaysToUse() {
     <section id="use" className="ways" data-idx="2" data-theme="abyss" aria-labelledby="ways-title">
       <IllustrationDefs />
 
-      <div className="sv-label sv-label--center">
-        <span className="sv-label__rule" aria-hidden="true" />
-        <span className="sv-label__num">(02)</span>
-        <span className="sv-label__text">WAYS TO USE</span>
-        <span className="sv-label__rule" aria-hidden="true" />
-      </div>
       <h2 id="ways-title" className="sv-display ways__title">
         FOUR WAYS <span className="sv-tail">to carry it</span>
       </h2>

@@ -72,12 +72,6 @@ export function Close() {
         </figure>
 
         <div className="close__body">
-          <div className="sv-label">
-            <span className="sv-label__rule" aria-hidden="true" />
-            <span className="sv-label__num">(05)</span>
-            <span className="sv-label__text">ONE LANTERN, ONE FINISH</span>
-          </div>
-
       <div className="close__head">
         <h2 id="close-title" className="sv-display close__title">
           SEE YOU <span className="sv-tail">at sea.</span>

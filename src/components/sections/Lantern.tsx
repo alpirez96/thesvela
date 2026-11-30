@@ -51,12 +51,6 @@ export function Lantern() {
 
   return (
     <section id="buy" className="lantern" data-idx="4" data-theme="abyss" aria-labelledby="lantern-title">
-      <div className="sv-label">
-        <span className="sv-label__rule" aria-hidden="true" />
-        <span className="sv-label__num">(04)</span>
-        <span className="sv-label__text">THE LANTERN · NO. 01</span>
-      </div>
-
       <div className="lantern__layout">
         <div className="lantern__gallery">
           <div className="lantern__stage">
