@@ -122,7 +122,7 @@ export function AboardCards() {
                 style={{ objectPosition: c.pos }}
               />
               {c.fit === "contain" && (
-                <Image src={c.img} alt={c.alt} fill sizes="(max-width: 767px) 100vw, 40vw" className="xc__img xc__img--whole" />
+                <Image src={c.img} alt={c.alt} fill sizes="(max-width: 767px) 100vw, 40vw" className="xc__img xc__img--whole" style={{ objectPosition: c.pos }} />
               )}
               <span className="xc__shade" aria-hidden="true" />
 
