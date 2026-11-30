@@ -317,7 +317,7 @@ select.sv-in option {
   color: var(--muted);
 }
 
-/* ── Fixed chrome (header, rail, counter) ──────────────────── */
+/* ── Fixed chrome (header) ─────────────────────────────────── */
 
 .sv-header {
   position: fixed;
@@ -443,35 +443,7 @@ select.sv-in option {
   letter-spacing: 0;
 }
 
-.sv-rail {
-  position: fixed;
-  right: clamp(10px, 2vw, 39px);
-  top: 40vh;
-  height: 22vh;
-  width: 1px;
-  z-index: 40;
-  background: var(--chrome-rail, rgba(249, 247, 242, 0.16));
-  transition: background 400ms;
-}
-.sv-rail__fill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 10%;
-  background: var(--chrome-accent, var(--brass));
-  transition: background 400ms;
-}
 
-.sv-rail {
-  transition:
-    color 400ms,
-    background 400ms,
-    opacity 300ms var(--ease);
-}
-.sv-rail[data-hidden] {
-  opacity: 0;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {

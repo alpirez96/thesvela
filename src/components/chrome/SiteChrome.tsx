@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 
 type Theme = "abyss" | "linen";
@@ -32,8 +32,7 @@ const NAV = [
 
 
 /**
- * Fixed chrome: header (logo · nav · bag pill), progress rail and section
- * counter. On the home page it re-themes to the section under the header
+ * Fixed chrome: header (logo · nav · bag pill). On the home page it re-themes to the section under the header
  * (`section[data-idx][data-theme]`). On other pages (`mode="page"`) it stays
  * abyss and only shows the logo and the bag pill.
  */
@@ -42,8 +41,6 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
   const [theme, setTheme] = useState<Theme>("abyss");
   const [idx, setIdx] = useState(1);
   const [scrolled, setScrolled] = useState(mode !== "home");
-  const [atFooter, setAtFooter] = useState(false);
-  const railRef = useRef<HTMLDivElement>(null);
   const home = mode === "home";
 
   useEffect(() => {
@@ -54,9 +51,6 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
       // Once the page leaves the top of the hero the header gets its own bar,
       // so the nav never sits on top of section content.
       setScrolled(window.scrollY > 24);
-      // Hide the fixed rail + counter once the footer comes up, so they never sit on it.
-      const foot = document.querySelector(".sv-foot");
-      setAtFooter(!!foot && foot.getBoundingClientRect().top < window.innerHeight - 40);
       const secs = document.querySelectorAll<HTMLElement>("section[data-idx]");
       let cur: HTMLElement | undefined = secs[0];
       secs.forEach((s) => {
@@ -66,9 +60,6 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
         setTheme((cur.dataset.theme as Theme) || "abyss");
         setIdx(Number(cur.dataset.idx) || 1);
       }
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      if (railRef.current) railRef.current.style.height = `${10 + p * 90}%`;
     };
     const schedule = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -139,14 +130,6 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
           </a>
         </div>
       </header>
-
-      {home && (
-        <>
-          <div className="sv-rail" aria-hidden="true" data-hidden={atFooter ? "true" : undefined}>
-            <div ref={railRef} className="sv-rail__fill" />
-          </div>
-        </>
-      )}
     </div>
   );
 }
