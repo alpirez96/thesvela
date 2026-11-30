@@ -82,7 +82,7 @@ interface Drag {
   v: number;
 }
 
-/** (03) Five places aboard — drag / snap carousel with per-card parallax. */
+/** (03) From bow to stern — drag / snap carousel with per-card parallax. */
 export function Aboard() {
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLElement | null)[]>([]);
@@ -335,7 +335,7 @@ export function Aboard() {
       </div>
 
       <h2 id="aboard-title" className="sv-display aboard__title">
-        FIVE PLACES <span className="sv-tail">aboard</span>
+        FROM BOW <span className="sv-tail">to stern</span>
       </h2>
 
       <div
@@ -345,7 +345,7 @@ export function Aboard() {
         data-reveal={reveal}
         onScroll={onTrackScroll}
         role="region"
-        aria-label="Five places aboard"
+        aria-label="Where it belongs aboard"
       >
         {CASES.map((c, k) => (
           <article
