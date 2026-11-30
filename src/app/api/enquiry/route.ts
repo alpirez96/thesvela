@@ -23,6 +23,8 @@ function cleanMessage(v: unknown): string {
 }
 
 export async function POST(req: Request): Promise<Response> {
+  if (!/^application\/json\b/i.test(req.headers.get("content-type") ?? ""))
+    return json(415, { error: "Unsupported request." });
   let payload: unknown;
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return json(413, { error: "Your message is too long." });
   try {
@@ -34,6 +36,9 @@ export async function POST(req: Request): Promise<Response> {
   }
   if (!payload || typeof payload !== "object") return json(400, { error: "Invalid request." });
   const raw = payload as Record<string, unknown>;
+
+  // Honeypot: people never see the "company" field; bots fill it. Pretend success.
+  if (typeof raw.company === "string" && raw.company.trim()) return json(200, { ok: true });
 
   const name = cleanText(raw.name);
   const email = cleanText(raw.email).toLowerCase();
@@ -54,7 +59,7 @@ export async function POST(req: Request): Promise<Response> {
     .map((s) => s.trim())
     .filter(Boolean);
   if (!apiKey || to.length === 0) {
-    console.warn("[enquiry] RESEND_API_KEY / ENQUIRY_TO_EMAIL not set — enquiry not delivered", { email });
+    console.warn("[enquiry] RESEND_API_KEY / ENQUIRY_TO_EMAIL not set — enquiry not delivered");
     return json(503, { error: NOT_CONNECTED });
   }
 

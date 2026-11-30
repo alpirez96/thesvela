@@ -6,6 +6,8 @@ import {
   formatMinor,
   initializeCheckoutForm,
   isIyzicoConfigured,
+  isTrustedPaymentPageUrl,
+  warnIfSandboxInProduction,
   toMinor,
   type CheckoutFormInitializeRequest,
   type CheckoutFormInitializeResponse,
@@ -16,6 +18,7 @@ import { createOrderId } from "@/lib/order";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 const MAX_BODY_BYTES = 16 * 1024;
 const MAX_LINES = 20;
@@ -60,6 +63,8 @@ function parseLines(raw: unknown): { lines: PricedLine[] } | { error: string } {
 
 export async function POST(req: Request): Promise<Response> {
   /* ── Parse ── */
+  if (!/^application\/json\b/i.test(req.headers.get("content-type") ?? ""))
+    return json(415, { error: "Unsupported request." });
   let payload: unknown;
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return json(413, { error: "Request too large." });
   try {
@@ -91,6 +96,8 @@ export async function POST(req: Request): Promise<Response> {
     console.warn("[checkout] IYZICO_API_KEY / IYZICO_SECRET_KEY are not set — refusing checkout");
     return json(503, { error: "Payments are not configured yet." });
   }
+
+  warnIfSandboxInProduction();
 
   /* ── Price (server side: lib/product.ts EUR prices, TRY at today's rate) ── */
   if (parsed.lines.some((l) => l.product.currency !== "EUR")) {
@@ -167,20 +174,22 @@ export async function POST(req: Request): Promise<Response> {
     return json(502, { error: "We couldn't reach the payment provider. Please try again in a moment." });
   }
 
-  let pageUrl: URL | null = null;
-  try {
-    pageUrl = res.paymentPageUrl ? new URL(res.paymentPageUrl) : null;
-  } catch {
-    pageUrl = null;
-  }
-  if (res.status !== "success" || !pageUrl || !/^https?:$/.test(pageUrl.protocol)) {
+  if (res.status !== "success" || !isTrustedPaymentPageUrl(res.paymentPageUrl)) {
+    // iyzico's messages are for the merchant, not the buyer: log, show generic copy.
     console.error("[checkout] iyzico initialize rejected", {
       orderId,
       status: res.status,
       errorCode: res.errorCode,
       errorMessage: res.errorMessage,
+      paymentPageHost: (() => {
+        try {
+          return res.paymentPageUrl ? new URL(res.paymentPageUrl).host : undefined;
+        } catch {
+          return "invalid";
+        }
+      })(),
     });
-    return json(502, { error: res.errorMessage || "The payment could not be started. Please try again." });
+    return json(502, { error: "The payment could not be started. Please try again in a moment." });
   }
 
   console.info("[checkout] payment page created", {

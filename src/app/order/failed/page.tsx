@@ -12,15 +12,13 @@ export const metadata: Metadata = {
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-/** Short codes set by /api/iyzico/callback. */
+/** Copy for the short codes set by /api/iyzico/callback. Nothing else is ever shown. */
 const REASONS: Record<string, string> = {
-  missing_token: "The payment page did not return a result.",
-  invalid_order: "The order reference was not recognised.",
-  order_mismatch: "The payment could not be matched to your order.",
-  not_configured: "Payments are not configured yet.",
-  retrieve_failed: "We could not confirm the payment with iyzico.",
+  declined: "The payment was declined by your card issuer.",
+  cancelled: "The payment was cancelled before it was completed.",
+  mismatch: "The payment could not be matched to your order.",
   error: "We could not confirm the payment with iyzico.",
-  payment_failure: "The payment was declined.",
+  missing: "The payment page did not return a result.",
 };
 
 const GENERIC = "The payment was cancelled or declined.";
@@ -29,18 +27,8 @@ function first(v: string | string[] | undefined): string | undefined {
   return Array.isArray(v) ? v[0] : v;
 }
 
-/** Map a reason code to copy, or pass through a short, cleaned provider message. */
-function describe(raw: string | undefined): string {
-  if (!raw) return GENERIC;
-  const code = raw.trim().toLowerCase();
-  if (Object.prototype.hasOwnProperty.call(REASONS, code)) return REASONS[code];
-  if (/^payment_[a-z_]+$/.test(code)) return "The payment was not completed.";
-  const text = raw
-    .replace(/[^\p{L}\p{N}\s.,:;'’()!?/-]/gu, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 140);
-  return text.length >= 3 ? text : GENERIC;
+function describe(code: string | undefined): string {
+  return code && Object.prototype.hasOwnProperty.call(REASONS, code) ? REASONS[code] : GENERIC;
 }
 
 export default async function OrderFailedPage({ searchParams }: { searchParams: SearchParams }) {

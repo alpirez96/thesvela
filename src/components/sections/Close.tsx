@@ -28,7 +28,7 @@ export function Close() {
     if (sending) return;
     const fd = new FormData(e.currentTarget);
     const get = (k: string) => String(fd.get(k) ?? "").trim();
-    const payload = { name: get("name"), email: get("email"), phone: get("phone"), message: get("message") };
+    const payload = { name: get("name"), email: get("email"), phone: get("phone"), message: get("message"), company: get("company") };
 
     if (!payload.name) return fail("name", "Please enter your full name.");
     if (!EMAIL_RE.test(payload.email)) return fail("email", "Please enter a valid email.");
@@ -148,6 +148,11 @@ export function Close() {
                   MESSAGE
                   <textarea id="cf-msg" name="message" rows={2} className="sv-in close__msg" maxLength={2000} />
                 </label>
+                {/* Honeypot — hidden from people and assistive tech; bots fill it. */}
+                <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                  <label htmlFor="cf-company">COMPANY</label>
+                  <input id="cf-company" name="company" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+                </div>
               </div>
               <div className="close__submit">
                 <button

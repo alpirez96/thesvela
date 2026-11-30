@@ -54,26 +54,34 @@ export function cleanText(v: unknown): string {
 }
 
 /**
- * Normalise a phone number to "+<digits>" (E.164-ish). Local numbers get the
- * delivery country's calling code (and lose a leading trunk 0, except Italy).
- * Returns null when it cannot be a phone number.
+ * Normalise a phone number to "+<digits>" (E.164-ish). Returns null when it
+ * cannot be a phone number.
+ * - "+…" or "00…" → international as typed.
+ * - Turkey: "0 5xx…" / "5xx…" (10-digit national number) → +90…; "90…" (12 digits) → +90….
+ * - Other countries with a known calling code: the trunk 0 is dropped (not for
+ *   Italy) and the code is prefixed, unless the number already starts with it.
  */
 export function normalizePhone(raw: string, country: string): string | null {
   const s = raw.trim();
   if (!/^\+?[\d\s().\-/]+$/.test(s)) return null;
   const digits = s.replace(/\D/g, "");
-  let intl: string;
-  if (s.startsWith("+")) {
-    intl = digits;
-  } else if (digits.startsWith("00")) {
-    intl = digits.slice(2);
+  let intl: string | null;
+  if (s.startsWith("+")) intl = digits;
+  else if (digits.startsWith("00")) intl = digits.slice(2);
+  else if (country === "Turkey") {
+    const national = digits.replace(/^0/, "");
+    if (national.length === 10) intl = `90${national}`;
+    else if (digits.length === 12 && digits.startsWith("90")) intl = digits;
+    else intl = null;
   } else {
     const dial = getCountry(country)?.dial;
-    if (!dial) intl = digits;
-    else if (!digits.startsWith("0") && digits.startsWith(dial) && digits.length >= dial.length + 8) intl = digits;
-    else intl = dial + (dial === "39" ? digits : digits.replace(/^0/, ""));
+    if (!dial) intl = null;
+    else {
+      const national = dial === "39" ? digits : digits.replace(/^0/, "");
+      intl = national.startsWith(dial) && !digits.startsWith("0") ? national : dial + national;
+    }
   }
-  if (intl.length < 8 || intl.length > 15 || intl.startsWith("0")) return null;
+  if (!intl || intl.length < 8 || intl.length > 15 || intl.startsWith("0")) return null;
   return `+${intl}`;
 }
 

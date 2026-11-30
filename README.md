@@ -31,7 +31,7 @@ npm run dev                  # http://localhost:3000
 | `IYZICO_API_KEY` | iyzico API anahtarı |
 | `IYZICO_SECRET_KEY` | iyzico güvenlik anahtarı |
 | `IYZICO_BASE_URL` | Test: `https://sandbox-api.iyzipay.com` · Canlı: `https://api.iyzipay.com` |
-| `NEXT_PUBLIC_SITE_URL` | `https://thesvela-ten.vercel.app` (iyzico dönüş adresi bundan üretilir; özel alan adına geçince güncelleyin) |
+| `NEXT_PUBLIC_SITE_URL` | `https://thesvela-ten.vercel.app` (iyzico dönüş adresi bundan üretilir; özel alan adına geçince güncelleyin). Vercel'de **yalnızca Production** ortamına tanımlayın — önizlemeler kendi `VERCEL_URL` adreslerini kullanır. |
 | `EUR_TRY_FALLBACK_RATE` | (opsiyonel) TCMB ve ECB'ye ulaşılamazsa kullanılacak kur, ör. `55.30` |
 | `RESEND_API_KEY` | (opsiyonel) iletişim formu e-postaları için |
 | `ENQUIRY_TO_EMAIL` | (opsiyonel) iletişim formunun gideceği adres |

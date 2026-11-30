@@ -58,7 +58,10 @@ const ID_FIELD: FieldDef = {
 
 /** Checkout: buyer + delivery details → /api/checkout → iyzico hosted page. */
 export function CheckoutForm() {
-  const { ready, items, lines, subtotal, currency, rate, open } = useCart();
+  const cart = useCart();
+  const { ready, items, lines, subtotal, currency, rate, open } = cart;
+  // refreshRate(): refetch today's EUR/TRY rate (bypassing caches).
+  const refreshRate = (cart as { refreshRate?: () => Promise<void> }).refreshRate;
   const [values, setValues] = useState<BuyerInput>(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<BuyerField, boolean>>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -159,6 +162,8 @@ export function CheckoutForm() {
         const shown = quoted ?? subtotal;
         if (amount !== null && data?.currency === currency && Math.abs(amount - shown) >= 0.01) {
           setQuoted(amount);
+          // Bring line prices and the rate note up to date as well.
+          refreshRate?.().catch(() => {});
           setFormError(
             `The exchange rate has just been updated — your total is now ${formatPrice(amount, currency)}. Press PROCEED TO PAYMENT again to continue.`,
           );

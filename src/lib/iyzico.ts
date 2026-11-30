@@ -15,7 +15,7 @@
  * (sandbox https://sandbox-api.iyzipay.com — the default — or production
  * https://api.iyzipay.com).
  */
-import { createHmac, randomBytes } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 export const IYZICO_SANDBOX_URL = "https://sandbox-api.iyzipay.com";
 export const IYZICO_PRODUCTION_URL = "https://api.iyzipay.com";
@@ -149,12 +149,74 @@ interface IyzicoConfig {
   baseUrl: string;
 }
 
+const LOCAL_HOSTS = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
+/** Parsed IYZICO_BASE_URL, or null when it is not https (local mocks excepted). */
+function parseBaseUrl(raw: string): URL | null {
+  try {
+    const u = new URL(raw);
+    if (u.protocol === "https:") return u;
+    if (u.protocol === "http:" && LOCAL_HOSTS.has(u.hostname)) return u;
+  } catch {
+    /* fall through */
+  }
+  return null;
+}
+
 function readConfig(): IyzicoConfig | null {
   const apiKey = process.env.IYZICO_API_KEY?.trim();
   const secretKey = process.env.IYZICO_SECRET_KEY?.trim();
   if (!apiKey || !secretKey) return null;
-  const baseUrl = (process.env.IYZICO_BASE_URL?.trim() || IYZICO_SANDBOX_URL).replace(/\/+$/, "");
-  return { apiKey, secretKey, baseUrl };
+  const raw = (process.env.IYZICO_BASE_URL?.trim() || IYZICO_SANDBOX_URL).replace(/\/+$/, "");
+  const parsed = parseBaseUrl(raw);
+  if (!parsed) {
+    console.error("[iyzico] IYZICO_BASE_URL must be https (http is only allowed for 127.0.0.1/localhost) — payments disabled");
+    return null;
+  }
+  return { apiKey, secretKey, baseUrl: raw };
+}
+
+/** True when IYZICO_BASE_URL points at a local mock (http://127.0.0.1 / localhost). */
+function isLocalBase(): boolean {
+  const cfg = readConfig();
+  return !!cfg && LOCAL_HOSTS.has(new URL(cfg.baseUrl).hostname);
+}
+
+/** Loud log when a Vercel production deploy is still talking to the sandbox. */
+export function warnIfSandboxInProduction(): void {
+  const cfg = readConfig();
+  if (process.env.VERCEL_ENV === "production" && cfg && new URL(cfg.baseUrl).hostname === "sandbox-api.iyzipay.com") {
+    console.error(
+      "[iyzico] ⚠ PRODUCTION deploy is using the iyzico SANDBOX (IYZICO_BASE_URL). No real money is collected — switch to https://api.iyzipay.com with live keys.",
+    );
+  }
+}
+
+/** Only send buyers to iyzico's own https pages (or the local mock in development). */
+export function isTrustedPaymentPageUrl(url: string | undefined): boolean {
+  if (!url) return false;
+  try {
+    const u = new URL(url);
+    if (u.protocol === "https:" && (u.hostname === "iyzipay.com" || u.hostname.endsWith(".iyzipay.com"))) return true;
+    return isLocalBase() && u.protocol === "http:" && LOCAL_HOSTS.has(u.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/* ── Order confirmation signature (for /order/success) ─────── */
+
+/** HMAC-SHA256(IYZICO_SECRET_KEY, orderId), hex, first 32 chars. */
+export function signOrder(orderId: string): string | null {
+  const secret = process.env.IYZICO_SECRET_KEY?.trim();
+  if (!secret) return null;
+  return createHmac("sha256", secret).update(`order:${orderId}`).digest("hex").slice(0, 32);
+}
+
+export function verifyOrderSignature(orderId: string, sig: unknown): boolean {
+  if (typeof sig !== "string" || !/^[0-9a-f]{32}$/.test(sig)) return false;
+  const expected = signOrder(orderId);
+  return !!expected && timingSafeEqual(Buffer.from(expected), Buffer.from(sig));
 }
 
 /** True when both API keys are present. */
