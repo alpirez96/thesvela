@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 16 * 1024;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:".]{2,}$/;
-const NOT_CONNECTED = "Enquiries are not connected yet — please reach us on Instagram @SVELA.";
+const NOT_CONNECTED = "Enquiries are not connected yet — please reach us on Instagram @thesvela.";
 
 function json(status: number, body: Record<string, unknown>): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -88,11 +88,11 @@ export async function POST(req: Request): Promise<Response> {
     if (!res.ok) {
       const detail = (await res.text().catch(() => "")).slice(0, 300);
       console.error("[enquiry] Resend rejected the email", { status: res.status, detail });
-      return json(502, { error: "We couldn't send your enquiry. Please try again, or reach us on Instagram @SVELA." });
+      return json(502, { error: "We couldn't send your enquiry. Please try again, or reach us on Instagram @thesvela." });
     }
   } catch (err) {
     console.error("[enquiry] Resend request failed", { error: err instanceof Error ? err.message : err });
-    return json(502, { error: "We couldn't send your enquiry. Please try again, or reach us on Instagram @SVELA." });
+    return json(502, { error: "We couldn't send your enquiry. Please try again, or reach us on Instagram @thesvela." });
   }
 
   return json(200, { ok: true });

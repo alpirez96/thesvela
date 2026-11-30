@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Arrow } from "./Arrow";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const GENERIC_ERROR = "Could not send right now — please reach us on Instagram @SVELA.";
+const GENERIC_ERROR = "Could not send right now — please reach us on Instagram @thesvela.";
 
 type Field = "name" | "email";
 
@@ -83,7 +83,7 @@ export function Close() {
           SEE YOU <span className="sv-tail">at sea.</span>
         </h2>
         <a
-          href="https://www.instagram.com/svela"
+          href="https://www.instagram.com/thesvela/"
           target="_blank"
           rel="noopener"
           className="sv-btn sv-btn--outline close__insta"
@@ -105,7 +105,7 @@ export function Close() {
             <circle cx="12" cy="12" r="4.4" />
             <circle cx="17.6" cy="6.4" r="0.9" fill="currentColor" stroke="none" />
           </svg>
-          @SVELA
+          @THESVELA
         </a>
       </div>
 
