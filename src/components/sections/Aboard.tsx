@@ -306,9 +306,8 @@ export function Aboard() {
           FROM BOW <span className="sv-tail">to stern</span>
         </h2>
         <div className="aboard__controls">
-          <span className="aboard__count" aria-live="polite">
-            <span className="sr-only">Place </span>
-            {pad(caseIdx)} / {pad(N)}
+          <span className="sr-only" aria-live="polite">
+            {`Place ${pad(caseIdx)} of ${pad(N)}`}
           </span>
           <button
             type="button"

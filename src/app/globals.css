@@ -462,28 +462,14 @@ select.sv-in option {
   background: var(--chrome-accent, var(--brass));
   transition: background 400ms;
 }
-.sv-counter {
-  position: fixed;
-  right: var(--gutter);
-  bottom: clamp(20px, 2.8vw, 54px);
-  z-index: 40;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-  color: var(--chrome-fg, var(--linen));
-  transition: color 400ms;
-}
 
-.sv-rail,
-.sv-counter {
+.sv-rail {
   transition:
     color 400ms,
     background 400ms,
     opacity 300ms var(--ease);
 }
-.sv-rail[data-hidden],
-.sv-counter[data-hidden] {
+.sv-rail[data-hidden] {
   opacity: 0;
 }
 

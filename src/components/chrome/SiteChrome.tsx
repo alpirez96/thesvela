@@ -30,7 +30,6 @@ const NAV = [
   { t: "CONTACT", href: "#contact", idx: 5 },
 ];
 
-const SECTION_COUNT = 5;
 
 /**
  * Fixed chrome: header (logo · nav · bag pill), progress rail and section
@@ -145,9 +144,6 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
         <>
           <div className="sv-rail" aria-hidden="true" data-hidden={atFooter ? "true" : undefined}>
             <div ref={railRef} className="sv-rail__fill" />
-          </div>
-          <div className="sv-counter" aria-hidden="true" data-hidden={atFooter ? "true" : undefined}>
-            0{idx} / 0{SECTION_COUNT}
           </div>
         </>
       )}

@@ -71,9 +71,8 @@ export function AboardCards() {
           FROM BOW <span className="sv-tail">to stern</span>
         </h2>
         <div className="aboard__controls">
-          <span className="aboard__count" aria-live="polite">
-            <span className="sr-only">Place </span>
-            {pad(active + 1)} / {pad(N)}
+          <span className="sr-only" aria-live="polite">
+            {`Place ${pad(active + 1)} of ${pad(N)}`}
           </span>
           <button type="button" className="aboard__nav" onClick={() => go(active - 1)} aria-label="Previous place" aria-controls="aboard-panels">
             ‹
