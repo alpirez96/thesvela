@@ -948,3 +948,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Split close: keep "at sea." together and align the form to the copy */
+.close__body .close__title .sv-tail {
+  white-space: nowrap;
+}
+.close__body .close__submit {
+  align-items: flex-start;
+}
+.close__body .close__sent,
+.close__body .close__error {
+  text-align: left;
+}
