@@ -1,6 +1,13 @@
-/* Ways-to-use illustrations and spec icons, converted from SVELA Lantern v6.
- * Fills reference the shared gradients in <IllustrationDefs />, whose stops use
- * currentColor (brass-light) from the defs <svg>. Keep the gradient ids stable. */
+/* Ways-to-use illustrations and spec icons.
+ * Lantern drawn to the real product's proportions (slim rubber base ring,
+ * brushed 316 base, stepped shoulder, fluted glass, brushed cap); the hang and
+ * table drawings carry the product's saddle-brown leather strap with cream
+ * stitching and a steel rivet. Steel/glass fills reference the shared
+ * gradients in <IllustrationDefs />, whose stops use currentColor (brass-light)
+ * from the defs <svg>; the leather uses its own sampled colours. Keep ids stable. */
+
+const LEATHER_STROKE = "#2c1409";
+const LEATHER_STITCH = "#eadfcf";
 
 /** Shared gradient defs — render once, before the illustrations. */
 export function IllustrationDefs() {
@@ -36,10 +43,15 @@ export function IllustrationDefs() {
           <stop offset="84%" stopColor="currentColor" stopOpacity="0.52" />
           <stop offset="100%" stopColor="currentColor" stopOpacity="0.12" />
         </linearGradient>
-        <linearGradient id="leather-strap" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="currentColor" stopOpacity="0.18" />
-          <stop offset="50%" stopColor="currentColor" stopOpacity="0.44" />
-          <stop offset="100%" stopColor="currentColor" stopOpacity="0.16" />
+        {/* Real product leather strap — sampled from the product photos */}
+        <linearGradient id="leather-front" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#915435" />
+          <stop offset="48%" stopColor="#764024" />
+          <stop offset="100%" stopColor="#4e2714" />
+        </linearGradient>
+        <linearGradient id="leather-back" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#5a2e18" />
+          <stop offset="100%" stopColor="#3a1c0e" />
         </linearGradient>
         <linearGradient id="wood-top" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="currentColor" stopOpacity="0.20" />
@@ -54,21 +66,21 @@ export function IllustrationDefs() {
 export function WinchArt() {
   return (
     <svg viewBox="0 0 220 260" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Winch mounting illustration">
-      <path d="M66 144 Q110 135 154 144 L154 152 Q110 161 66 152 Z" fill="url(#brushed-steel)" strokeWidth="1.5" />
-      <path d="M68 145 Q110 153 152 145" strokeWidth="1.1" opacity="0.85" />
-      <path d="M72 153 L77 160 Q110 167 143 160 L148 153" fill="url(#steel-deep)" strokeWidth="1.3" />
-      <path d="M77 160 Q84 185 75 211 Q110 220 145 211 Q136 185 143 160 Q110 167 77 160 Z" fill="url(#steel-deep)" strokeWidth="1.6" />
+      <path d="M66 142 Q110 133 154 142 L154 150 Q110 159 66 150 Z" fill="url(#brushed-steel)" strokeWidth="1.5" />
+      <path d="M68 143 Q110 151 152 143" strokeWidth="1.1" opacity="0.85" />
+      <path d="M72 151 L77 158 Q110 165 143 158 L148 151" fill="url(#steel-deep)" strokeWidth="1.3" />
+      <path d="M77 158 Q84 184 75 211 Q110 220 145 211 Q136 184 143 158 Q110 165 77 158 Z" fill="url(#steel-deep)" strokeWidth="1.6" />
       <g strokeWidth="0.85" opacity="0.5">
-        <path d="M86 163 Q90 186 84 210" />
-        <path d="M92 164 Q95 186 90 212" />
-        <path d="M128 164 Q125 186 130 212" />
-        <path d="M134 163 Q130 186 136 210" />
+        <path d="M86 161 Q90 185 84 210" />
+        <path d="M92 162 Q95 185 90 212" />
+        <path d="M128 162 Q125 185 130 212" />
+        <path d="M134 161 Q130 185 136 210" />
       </g>
       <path d="M75 211 L62 222 Q110 235 158 222 L145 211 Q110 220 75 211 Z" fill="url(#brushed-steel)" strokeWidth="1.5" />
       <path d="M62 222 L62 232 Q110 245 158 232 L158 222" fill="url(#steel-deep)" strokeWidth="1.6" />
       <path d="M65 227 Q110 239 155 227" strokeWidth="1.05" opacity="0.78" />
-      <g transform="translate(110, 16) scale(0.86)">
-        <path d="M-35 136 L-24 148 Q0 152 24 148 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.6" />
+      <g transform="translate(110, 19) scale(0.86)">
+        <path d="M-35 136 L-33 142 Q0 147 33 142 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.55" />
         <path d="M-36 102 Q0 106.5 36 102 L36 136 Q0 141 -36 136 Z" fill="url(#brushed-steel)" strokeWidth="1.75" />
         <path d="M-30 97.5 Q-35.5 99 -36 102 Q0 106.5 36 102 Q35.5 99 30 97.5" fill="url(#steel-deep)" strokeWidth="1.5" />
         <path d="M-30 85 Q0 88.5 30 85 L30 98.5 Q0 102 -30 98.5 Z" fill="url(#brushed-steel)" strokeWidth="1.65" />
@@ -114,8 +126,8 @@ export function DeckArt() {
         <circle cx="41" cy="195" r="2.2" />
         <circle cx="87" cy="195" r="2.2" />
       </g>
-      <g transform="translate(64, 72) scale(0.85)">
-        <path d="M-35 136 L-24 149 Q0 154 24 149 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.6" />
+      <g transform="translate(64, 78) scale(0.85)">
+        <path d="M-35 136 L-33 142 Q0 148 33 142 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.55" />
         <path d="M-36 102 Q0 108 36 102 L36 136 Q0 142 -36 136 Z" fill="url(#brushed-steel)" strokeWidth="1.75" />
         <path d="M-30 97 Q-35.5 99 -36 102 Q0 108 36 102 Q35.5 99 30 97" fill="url(#steel-deep)" strokeWidth="1.5" />
         <path d="M-30 85 Q0 90 30 85 L30 98.5 Q0 103.5 -30 98.5 Z" fill="url(#brushed-steel)" strokeWidth="1.65" />
@@ -182,17 +194,19 @@ export function DeckArt() {
 
 export function HangArt() {
   return (
-    <svg viewBox="0 0 220 260" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Hanging leather strap illustration">
+    <svg viewBox="0 0 220 260" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Hanging from the rail by its saddle-brown leather strap">
       <path d="M38 45 L38 56 M44 44 L44 56" strokeWidth="1.4" />
       <ellipse cx="41" cy="57" rx="9" ry="3" fill="url(#steel-deep)" strokeWidth="1.3" />
       <path d="M10 35 L210 12 L210 27 L10 50 Z" fill="url(#rail-steel)" strokeWidth="1.6" />
       <line x1="12" y1="40" x2="208" y2="17" strokeWidth="0.95" opacity="0.7" />
       <line x1="12" y1="46" x2="208" y2="23" strokeWidth="0.85" opacity="0.5" />
-      <path d="M108 38 C100 56 97 78 103 102 L109 102 C104 79 107 57 114 38 Z" fill="url(#steel-deep)" strokeWidth="1.25" />
-      <path d="M106 23 Q115 15 123 23 C129 44 127 74 120 102 L113 102 C120 74 122 44 116 25 Q113 21 108 25 Z" fill="url(#leather-strap)" strokeWidth="1.45" />
-      <path d="M119 25 C124 46 122 74 116.5 100" strokeWidth="0.75" strokeDasharray="2.5 2.5" opacity="0.7" />
-      <g transform="translate(112, 100) scale(0.90)">
-        <path d="M-35 136 L-24 148.5 Q0 152.5 24 148.5 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.6" />
+      <path d="M107 39 C100 57 98 79 104 103 L111 103 C106 80 108 58 114 38 Z" fill="url(#leather-back)" stroke={LEATHER_STROKE} strokeWidth="1.2" />
+      <path d="M105 23 Q115 14 124 23 C130 44 128 75 120 103 L112 103 C120 75 122 45 116 25 Q113 21 107 25 Z" fill="url(#leather-front)" stroke={LEATHER_STROKE} strokeWidth="1.25" />
+      <path d="M119.5 26 C125 46 123 74 117 98" stroke={LEATHER_STITCH} strokeWidth="0.8" strokeDasharray="2.4 2.2" opacity="0.88" />
+      <path d="M115.5 27 C120 47 118.5 74 113.5 98" stroke={LEATHER_STITCH} strokeWidth="0.75" strokeDasharray="2.4 2.2" opacity="0.72" />
+      <circle cx="112" cy="95" r="2.3" fill="url(#brushed-steel)" stroke={LEATHER_STROKE} strokeWidth="0.9" />
+      <g transform="translate(112, 102) scale(0.90)">
+        <path d="M-35 136 L-33 142 Q0 147 33 142 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.55" />
         <path d="M-36 102 Q0 106.5 36 102 L36 136 Q0 141 -36 136 Z" fill="url(#brushed-steel)" strokeWidth="1.75" />
         <path d="M-30 97.5 Q-35.5 99 -36 102 Q0 106.5 36 102 Q35.5 99 30 97.5" fill="url(#steel-deep)" strokeWidth="1.5" />
         <path d="M-30 85 Q0 88.5 30 85 L30 98.5 Q0 102 -30 98.5 Z" fill="url(#brushed-steel)" strokeWidth="1.65" />
@@ -220,7 +234,7 @@ export function HangArt() {
 
 export function TableArt() {
   return (
-    <svg viewBox="0 0 230 260" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Tabletop placement illustration">
+    <svg viewBox="0 0 230 260" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="On the cockpit table with its brown leather strap">
       <path d="M20 174 Q10 179 18 189 L54 221 Q66 229 86 226 L228 203 L228 149 L20 174 Z" fill="url(#wood-top)" strokeWidth="1.6" />
       <path d="M14 181 L14 193 Q14 198 20 203 L54 233 Q66 241 86 238 L228 215 L228 203 L86 226 Q66 229 54 221 L18 189 Q14 185 14 181 Z" fill="url(#steel-deep)" strokeWidth="1.5" />
       <path d="M16 193 L54 227 Q66 235 86 232 L228 209" strokeWidth="0.9" opacity="0.65" />
@@ -231,12 +245,9 @@ export function TableArt() {
         <path d="M64 210 Q148 204 224 187" />
         <path d="M76 220 Q158 214 224 196" />
       </g>
-      <ellipse cx="96" cy="186" rx="34" ry="9.5" fill="currentColor" fillOpacity="0.16" stroke="none" />
-      <g transform="translate(96, 35)">
-        <path d="M-2 -2 Q22 -14 34 8 C44 34 50 92 54 134 C55 145 48 150 40 144 C36 122 36 52 28 14 Q20 -2 4 0" fill="url(#steel-deep)" strokeWidth="1.25" opacity="0.85" />
-        <path d="M-4 1 Q20 -11 32 10 C42 36 47 94 45 143 L38 144 C40 94 35 38 25 14 Q16 -3 2 1 Z" fill="url(#leather-strap)" strokeWidth="1.4" />
-        <path d="M29 12 C38 38 43 92 41.5 140" strokeWidth="0.7" strokeDasharray="2.5 2.5" opacity="0.65" />
-        <path d="M-35 136 L-24 148.5 Q0 152.5 24 148.5 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.55" />
+      <ellipse cx="92" cy="186" rx="36" ry="9.5" fill="currentColor" fillOpacity="0.16" stroke="none" />
+      <g transform="translate(92, 40)">
+        <path d="M-35 136 L-33 142 Q0 147 33 142 L35 136 Z" fill="url(#steel-deep)" strokeWidth="1.55" />
         <path d="M-36 102 Q0 106.5 36 102 L36 136 Q0 141 -36 136 Z" fill="url(#brushed-steel)" strokeWidth="1.65" />
         <path d="M-30 97.5 Q-35.5 99 -36 102 Q0 106.5 36 102 Q35.5 99 30 97.5" fill="url(#steel-deep)" strokeWidth="1.4" />
         <path d="M-30 85 Q0 88.5 30 85 L30 98.5 Q0 102 -30 98.5 Z" fill="url(#brushed-steel)" strokeWidth="1.55" />
@@ -257,6 +268,11 @@ export function TableArt() {
         </g>
         <path d="M-30 2.5 L-30 17 Q0 20.5 30 17 L30 2.5 Q0 6 -30 2.5 Z" fill="url(#brushed-steel)" strokeWidth="1.55" />
         <ellipse cx="0" cy="2.5" rx="30" ry="3.5" fill="url(#steel-deep)" strokeWidth="1.45" />
+        <path d="M 85 113 C 76 121 63 117 56 102 L 36 33 C 32 21 26 13 18 8 L 25 5 C 33 10 38 19 42 31 L 62 98 C 67 108 74 111 79 108 Z" fill="url(#leather-back)" stroke={LEATHER_STROKE} strokeWidth="1.2" />
+        <path d="M -5 2 C 10 -10 30 -7 44 10 L 90 86 C 95 95 93 107 85 113 L 79 108 C 85 103 86 94 82 87 L 37 14 C 25 0 10 -2 -1 5 Z" fill="url(#leather-front)" stroke={LEATHER_STROKE} strokeWidth="1.25" />
+        <path d="M 41 13 L 86 87 C 89 93 88 101 84 106" stroke={LEATHER_STITCH} strokeWidth="0.8" strokeDasharray="2.4 2.2" opacity="0.88" />
+        <path d="M 38 16 L 82 89 C 84 94 83 100 80 104" stroke={LEATHER_STITCH} strokeWidth="0.72" strokeDasharray="2.4 2.2" opacity="0.7" />
+        <circle cx="35" cy="14" r="2.2" fill="url(#brushed-steel)" stroke={LEATHER_STROKE} strokeWidth="0.9" />
       </g>
     </svg>
   );
