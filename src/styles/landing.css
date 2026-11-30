@@ -615,25 +615,6 @@
 .lantern__shot {
   object-fit: contain;
 }
-.lantern__thumb {
-  position: relative;
-  aspect-ratio: 1;
-  padding: 0;
-  border: 1px solid var(--hair);
-  border-radius: 2px;
-  overflow: hidden;
-  background: var(--deep);
-  cursor: pointer;
-  opacity: 0.55;
-  transition:
-    opacity 180ms,
-    border-color 180ms;
-}
-.lantern__thumb[aria-pressed="true"] {
-  border-color: var(--brass);
-  opacity: 1;
-}
-
 .lantern__info {
   flex: 1 1 340px;
   min-width: 0;
