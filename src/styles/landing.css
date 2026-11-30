@@ -775,7 +775,7 @@
 }
 .close__film-img {
   object-fit: cover;
-  object-position: 50% 64%;
+  object-position: 50% 56%;
 }
 .close__film::after {
   content: "";

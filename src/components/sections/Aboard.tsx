@@ -20,7 +20,7 @@ const CASES: Case[] = [
     t: "ON THE\nWINCH",
     d: "Seated on the drum, out of the walkway.",
     img: "/svela/m/winch-real.jpg",
-    pos: "50% 52%",
+    pos: "50% 64%",
     color: "#4A3527",
     alt: "Lantern lit on a self-tailing winch at dusk, a cove and moored boats behind",
   },
