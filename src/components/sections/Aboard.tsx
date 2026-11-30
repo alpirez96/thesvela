@@ -19,10 +19,10 @@ const CASES: Case[] = [
     cat: "WINCH",
     t: "ON THE\nWINCH",
     d: "Seated on the drum, out of the walkway.",
-    img: "/svela/m/winch.jpg",
-    pos: "50% 35%",
+    img: "/svela/m/winch-real.jpg",
+    pos: "50% 52%",
     color: "#4A3527",
-    alt: "Lantern lit on a teak winch at sunset",
+    alt: "Lantern lit on a self-tailing winch at dusk, a cove and moored boats behind",
   },
   {
     cat: "TABLE",
@@ -46,10 +46,10 @@ const CASES: Case[] = [
     cat: "HELM",
     t: "AT THE\nHELM",
     d: "A pair either side of the wheel.",
-    img: "/svela/m/helm.jpg",
-    pos: "50% 50%",
+    img: "/svela/m/helm-pair.jpg",
+    pos: "50% 55%",
     color: "#151E2B",
-    alt: "Two lanterns lit beside the helm at night",
+    alt: "Two lanterns lit on the winches either side of the twin wheels at blue hour",
   },
   {
     cat: "DECK",
@@ -292,7 +292,7 @@ export function Aboard() {
   }, [snapTo, trackStep]);
 
   return (
-    <section id="aboard" className="aboard" data-idx="3" data-theme="linen" aria-labelledby="aboard-title">
+    <section id="aboard" className="aboard" data-idx="3" data-theme="abyss" aria-labelledby="aboard-title">
       <div className="aboard__head">
         <div className="sv-label">
           <span className="sv-label__rule" aria-hidden="true" />

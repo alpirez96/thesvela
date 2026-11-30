@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { Arrow } from "./Arrow";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,6 +59,17 @@ export function Close() {
 
   return (
     <section id="contact" className="close" data-idx="5" data-theme="abyss" aria-labelledby="close-title">
+      <figure className="close__film">
+        <Image
+          src="/svela/m/pontoon.jpg"
+          alt="A couple walking down a pontoon at dusk, the lantern carried by its leather strap"
+          fill
+          sizes="(max-width: 900px) 100vw, 90vw"
+          className="close__film-img"
+        />
+        <figcaption className="close__film-cap">ASHORE · CARRIED BY THE STRAP</figcaption>
+      </figure>
+
       <div className="sv-label sv-label--center">
         <span className="sv-label__rule" aria-hidden="true" />
         <span className="sv-label__num">(05)</span>

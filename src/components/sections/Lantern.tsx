@@ -8,7 +8,13 @@ import { formatPrice } from "@/lib/format";
 import { LANTERN } from "@/lib/product";
 import { Arrow } from "./Arrow";
 
-const SHOTS = ["/svela/m/main.jpg", "/svela/m/boxes.jpg", "/svela/m/hang-quad.jpg", "/svela/m/table-coffee.jpg"];
+const SHOTS = [
+  "/svela/m/main.jpg",
+  "/svela/m/boxes.jpg",
+  "/svela/m/deck-night.jpg",
+  "/svela/m/hang-quad.jpg",
+  "/svela/m/table-coffee.jpg",
+];
 
 const SPECS = [
   { k: "FINISH", v: "Brushed marine steel" },

@@ -359,23 +359,15 @@
   }
 }
 
-/* ── (03) Aboard — place-card carousel (linen theme) ───────── */
+/* ── (03) Aboard — place-card carousel (abyss theme, deep ground) ── */
 
 .aboard {
   position: relative;
   min-height: 100vh;
   padding: clamp(120px, 14vh, 150px) 0 60px;
-  background: radial-gradient(ellipse 85% 75% at 50% 35%, #eee6d6 0%, #e3d8c3 100%);
-  color: var(--ink);
-}
-.aboard .sv-label {
-  color: var(--ink);
-}
-.aboard .sv-label__rule {
-  background: rgba(14, 20, 27, 0.35);
-}
-.aboard .sv-label__num {
-  color: var(--brass-ink);
+  background: radial-gradient(ellipse 85% 75% at 50% 35%, #17212b 0%, var(--deep) 55%, var(--abyss) 100%);
+  border-top: 1px solid var(--hair);
+  color: var(--linen);
 }
 
 .aboard__head {
@@ -403,9 +395,9 @@
   height: 44px;
   padding: 0;
   border-radius: 50%;
-  border: 1px solid rgba(14, 20, 27, 0.28);
+  border: 1px solid var(--hair-strong);
   background: none;
-  color: var(--ink);
+  color: var(--linen);
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
@@ -414,17 +406,14 @@
     color 180ms;
 }
 .aboard__nav:hover {
-  border-color: var(--brass-deep);
-  color: var(--brass-deep);
+  border-color: var(--brass);
+  color: var(--brass-light);
 }
 
 .aboard__title {
   margin: 22px 0 0;
   padding: 0 var(--gutter);
-  color: var(--ink);
-}
-.aboard__title .sv-tail {
-  color: var(--brass-deep);
+  color: var(--linen);
 }
 
 .aboard__track {
@@ -454,6 +443,7 @@
   height: clamp(500px, 72vh, 820px);
   display: flex;
   flex-wrap: wrap;
+  border: 1px solid rgba(249, 247, 242, 0.08);
   border-radius: 5px;
   overflow: hidden;
   scroll-snap-align: start;
@@ -560,14 +550,14 @@
   position: relative;
   height: 1px;
   margin: clamp(28px, 5vh, 56px) var(--gutter) 0;
-  background: rgba(14, 20, 27, 0.12);
+  background: var(--hair);
 }
 .aboard__progress-fill {
   position: absolute;
   left: 0;
   top: 0;
   height: 1px;
-  background: var(--brass-deep);
+  background: var(--brass);
   transition: width 300ms;
 }
 
@@ -617,7 +607,7 @@
 }
 .lantern__thumbs {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 .lantern__thumb {
@@ -774,6 +764,46 @@
   padding: clamp(100px, 14vh, 160px) var(--gutter) 48px;
   background: var(--deep);
   border-top: 1px solid var(--hair);
+}
+
+/* Cinematic band above the close: the lantern carried ashore. */
+.close__film {
+  position: relative;
+  margin: calc(-1 * clamp(100px, 14vh, 160px) + 1px) calc(-1 * var(--gutter)) clamp(64px, 10vh, 110px);
+  height: clamp(380px, 68vh, 760px);
+  overflow: hidden;
+}
+.close__film-img {
+  object-fit: cover;
+  object-position: 50% 64%;
+}
+.close__film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(18, 26, 34, 0.55) 0%, rgba(18, 26, 34, 0) 22%),
+    linear-gradient(to top, var(--deep) 0%, rgba(18, 26, 34, 0) 38%);
+}
+.close__film-cap {
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: clamp(20px, 4vh, 40px);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--linen);
+}
+@media (max-width: 640px) {
+  .close__film {
+    height: clamp(420px, 78vh, 620px);
+  }
+  .close__film-img {
+    object-position: 58% 62%;
+  }
 }
 
 .close__head {
