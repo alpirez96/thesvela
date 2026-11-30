@@ -12,6 +12,8 @@ interface Case {
   pos: string;
   color: string;
   alt: string;
+  /** "contain" shows the whole photo over a blurred copy of itself. */
+  fit?: "contain";
 }
 
 const CASES: Case[] = [
@@ -20,7 +22,8 @@ const CASES: Case[] = [
     t: "ON THE\nWINCH",
     d: "Seated on the drum, out of the walkway.",
     img: "/svela/m/winch-real.jpg",
-    pos: "50% 64%",
+    pos: "50% 50%",
+    fit: "contain",
     color: "#4A3527",
     alt: "Lantern lit on a self-tailing winch at dusk, a cove and moored boats behind",
   },
@@ -116,7 +119,11 @@ export function Aboard() {
       const img = imgRefs.current[i];
       const txt = txtRefs.current[i];
       if (img) {
-        img.style.transform = `translate3d(${(-d * 7).toFixed(2)}%,0,0) scale(1.14)`;
+        // Whole-frame photos drift less and aren't zoomed, so nothing is cropped.
+        img.style.transform =
+          img.dataset.fit === "contain"
+            ? `translate3d(${(-d * 2).toFixed(2)}%,0,0)`
+            : `translate3d(${(-d * 7).toFixed(2)}%,0,0) scale(1.14)`;
         img.style.filter = `brightness(${(1 - Math.min(1, Math.abs(d)) * 0.35).toFixed(3)})`;
       }
       if (txt) txt.style.transform = `translate3d(${(d * 36).toFixed(1)}px,0,0)`;
@@ -372,6 +379,9 @@ export function Aboard() {
               </ReserveButton>
             </div>
             <div className="aboard__media">
+              {c.fit === "contain" && (
+                <Image src={c.img} alt="" aria-hidden="true" fill sizes="160px" className="aboard__img-blur" />
+              )}
               <Image
                 ref={(el) => {
                   imgRefs.current[k] = el;
@@ -381,7 +391,8 @@ export function Aboard() {
                 fill
                 sizes="(max-width: 640px) 90vw, 66vw"
                 draggable={false}
-                className="aboard__img"
+                className={c.fit === "contain" ? "aboard__img aboard__img--contain" : "aboard__img"}
+                data-fit={c.fit}
                 style={{ objectPosition: c.pos }}
               />
             </div>

@@ -59,23 +59,24 @@ export function Close() {
 
   return (
     <section id="contact" className="close" data-idx="5" data-theme="abyss" aria-labelledby="close-title">
-      <figure className="close__film">
-        <Image
-          src="/svela/m/pontoon.jpg"
-          alt="A couple walking down a pontoon at dusk, the lantern carried by its leather strap"
-          fill
-          sizes="(max-width: 900px) 100vw, 90vw"
-          className="close__film-img"
-        />
-        <figcaption className="close__film-cap">ASHORE · CARRIED BY THE STRAP</figcaption>
-      </figure>
+      <div className="close__split">
+        <figure className="close__portrait">
+          <Image
+            src="/svela/m/pontoon.jpg"
+            alt="A couple walking down a pontoon at dusk, the lantern carried by its leather strap"
+            fill
+            sizes="(max-width: 900px) 100vw, 44vw"
+            className="close__portrait-img"
+          />
+          <figcaption className="close__portrait-cap">ASHORE · CARRIED BY THE STRAP</figcaption>
+        </figure>
 
-      <div className="sv-label sv-label--center">
-        <span className="sv-label__rule" aria-hidden="true" />
-        <span className="sv-label__num">(05)</span>
-        <span className="sv-label__text">ONE LANTERN, ONE FINISH</span>
-        <span className="sv-label__rule" aria-hidden="true" />
-      </div>
+        <div className="close__body">
+          <div className="sv-label">
+            <span className="sv-label__rule" aria-hidden="true" />
+            <span className="sv-label__num">(05)</span>
+            <span className="sv-label__text">ONE LANTERN, ONE FINISH</span>
+          </div>
 
       <div className="close__head">
         <h2 id="close-title" className="sv-display close__title">
@@ -183,6 +184,9 @@ export function Close() {
               </div>
             </form>
           )}
+        </div>
+      </div>
+
         </div>
       </div>
 
