@@ -110,17 +110,30 @@ export function SiteChrome({ mode = "home" }: { mode?: "home" | "page" }) {
         )}
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, pointerEvents: "auto" }}>
-          <button
-            type="button"
+          {/* Anchor so it works before hydration; JS turns it into RESERVE / open bag. */}
+          <a
+            href={home ? "#buy" : "/#buy"}
+            role="button"
             className="sv-pill"
             data-cursor="grow"
-            onClick={() => (hasBag ? open() : reserve())}
+            onClick={(e) => {
+              e.preventDefault();
+              if (hasBag) open();
+              else reserve();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === " ") {
+                e.preventDefault();
+                if (hasBag) open();
+                else reserve();
+              }
+            }}
             aria-label={hasBag ? `Open bag, ${count} item${count === 1 ? "" : "s"}` : "Reserve the lantern — adds one to your bag"}
             aria-haspopup="dialog"
           >
             <span style={{ marginRight: "-0.14em" }}>RESERVE</span>
             {hasBag && <span className="sv-pill__count">({count})</span>}
-          </button>
+          </a>
         </div>
       </header>
 

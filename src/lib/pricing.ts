@@ -28,5 +28,6 @@ export interface RateInfo {
 export function unitPriceIn(product: Product, currency: SaleCurrency, eurTry: number | null | undefined): number | null {
   if (currency === "EUR") return product.unitPrice;
   if (!eurTry || !Number.isFinite(eurTry) || eurTry <= 0) return null;
-  return Math.ceil(product.unitPrice * eurTry);
+  // Round to 4 decimals first so float noise (47656.00000000001) can't add a lira.
+  return Math.ceil(Math.round(product.unitPrice * eurTry * 1e4) / 1e4);
 }

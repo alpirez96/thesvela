@@ -18,15 +18,26 @@ export function ReserveButton({
 }) {
   const { reserve } = useCart();
   return (
-    <button
-      type="button"
+    // An anchor so it still works (scrolls to the product) before hydration.
+    <a
+      href="#buy"
+      role="button"
       className={className}
       data-cursor="grow"
       aria-haspopup="dialog"
       aria-label={label}
-      onClick={() => reserve()}
+      onClick={(e) => {
+        e.preventDefault();
+        reserve();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === " ") {
+          e.preventDefault();
+          reserve();
+        }
+      }}
     >
       {children}
-    </button>
+    </a>
   );
 }

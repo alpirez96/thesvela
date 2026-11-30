@@ -14,11 +14,14 @@ const TCMB_URL = "https://www.tcmb.gov.tr/kurlar/today.xml";
 const FRANKFURTER_URL = "https://api.frankfurter.dev/v1/latest?base=EUR&symbols=TRY";
 const REVALIDATE_SECONDS = 3600;
 
-let lastGood: RateInfo | null = null;
+let lastGood: { info: RateInfo; at: number } | null = null;
 
+/** EUR/TRY sanity bounds — catches decimal shifts and garbage. Revisit if the lira moves outside them. */
 function plausible(rate: number): boolean {
-  return Number.isFinite(rate) && rate > 1 && rate < 10000;
+  return Number.isFinite(rate) && rate > 20 && rate < 200;
 }
+
+const LAST_GOOD_MAX_AGE_MS = 72 * 3600 * 1000;
 
 function toIsoDate(tcmbDate: string | undefined): string {
   // TCMB uses Date="11/25/2026" (MM/DD/YYYY) on the root element.
@@ -58,15 +61,20 @@ export async function getEurTryRate(): Promise<RateInfo | null> {
     try {
       const r = await source();
       if (r) {
-        lastGood = r;
+        lastGood = { info: r, at: Date.now() };
         return r;
       }
     } catch (err) {
       console.warn(`[rates] ${source.name} failed:`, err instanceof Error ? err.message : err);
     }
   }
-  if (lastGood) return lastGood;
+  if (lastGood && Date.now() - lastGood.at < LAST_GOOD_MAX_AGE_MS) return lastGood.info;
+  // Manual fallback: EUR_TRY_FALLBACK_RATE, optionally dated with
+  // EUR_TRY_FALLBACK_DATE (YYYY-MM-DD). An undated or >3-day-old fallback is
+  // refused so TRY is never charged at a stale rate.
   const env = Number(process.env.EUR_TRY_FALLBACK_RATE);
-  if (plausible(env)) return { rate: env, source: "fallback", date: new Date().toISOString().slice(0, 10) };
+  const date = process.env.EUR_TRY_FALLBACK_DATE ?? "";
+  const age = Date.parse(date) ? Date.now() - Date.parse(date) : Infinity;
+  if (plausible(env) && age >= 0 && age < LAST_GOOD_MAX_AGE_MS) return { rate: env, source: "fallback", date };
   return null;
 }

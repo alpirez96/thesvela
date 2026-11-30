@@ -35,8 +35,16 @@ const SITE_URL =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "https://thesvela-ten.vercel.app");
 
+function safeUrl(u: string): URL {
+  try {
+    return new URL(/^https?:\/\//.test(u) ? u : `https://${u}`);
+  } catch {
+    return new URL("https://thesvela.vercel.app");
+  }
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: safeUrl(SITE_URL),
   title: "SVELA — Portable Marine Lantern",
   description:
     "Brushed marine steel, fluted glass, saddle leather. A portable marine lantern, dimmable to candlelight, sealed to IP67, up to forty hours from a single charge.",

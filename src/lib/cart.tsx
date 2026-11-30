@@ -31,6 +31,8 @@ interface CartContextValue {
   setCurrency: (c: SaleCurrency) => void;
   /** Today's EUR/TRY rate, or null if not loaded / unavailable. */
   rate: RateInfo | null;
+  /** Refetch today's rate, bypassing caches (used when the server quotes a different total). */
+  refreshRate: () => Promise<void>;
   /** True when TRY can be offered (a rate is known). */
   tryAvailable: boolean;
   /** Unit price of any product in the active currency. */
@@ -87,19 +89,46 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setReady(true);
   }, []);
 
+  const loadRate = useCallback(async (init?: RequestInit) => {
+    try {
+      const r = await fetch("/api/rates", init);
+      const d = (r.ok ? await r.json() : null) as { TRY?: number; source?: string; date?: string } | null;
+      if (d && typeof d.TRY === "number" && d.TRY > 0) setRate({ rate: d.TRY, source: d.source ?? "", date: d.date ?? "" });
+    } catch {
+      /* no rate → EUR only */
+    }
+  }, []);
+  const refreshRate = useCallback(() => loadRate({ cache: "no-store" }), [loadRate]);
+
   useEffect(() => {
-    const ctl = new AbortController();
-    fetch("/api/rates", { signal: ctl.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { TRY?: number; source?: string; date?: string } | null) => {
-        if (d && typeof d.TRY === "number" && d.TRY > 0) {
-          setRate({ rate: d.TRY, source: d.source ?? "", date: d.date ?? "" });
-        }
-      })
-      .catch(() => {
-        /* no rate → EUR only */
-      });
-    return () => ctl.abort();
+    void loadRate();
+  }, [loadRate]);
+
+  // Keep the bag in sync with other tabs and with pages restored from the
+  // back/forward cache (e.g. Back after a completed payment).
+  useEffect(() => {
+    const reread = () => {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        setLines(raw ? sanitize(JSON.parse(raw)) : []);
+        const cur = window.localStorage.getItem(CURRENCY_KEY);
+        if (isSaleCurrency(cur)) setWanted(cur);
+      } catch {
+        /* ignore */
+      }
+    };
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) reread();
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY || e.key === CURRENCY_KEY || e.key === null) reread();
+    };
+    window.addEventListener("pageshow", onShow);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("pageshow", onShow);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   const setCurrency = useCallback((c: SaleCurrency) => {
@@ -169,6 +198,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       currency,
       setCurrency,
       rate,
+      refreshRate,
       tryAvailable,
       priceOf,
       add,
@@ -180,7 +210,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       open,
       close,
     };
-  }, [lines, ready, isOpen, wanted, rate, setCurrency, add, reserve, setQty, remove, clear, open, close]);
+  }, [lines, ready, isOpen, wanted, rate, refreshRate, setCurrency, add, reserve, setQty, remove, clear, open, close]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
