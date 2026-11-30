@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, IBM_Plex_Mono, Jost } from "next/font/google";
 import { CartProvider } from "@/lib/cart";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
-import { Cursor } from "@/components/chrome/Cursor";
 import "./globals.css";
 import "@/styles/landing.css";
 import "@/styles/commerce.css";
@@ -69,7 +68,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartProvider>
           {children}
           <CartDrawer />
-          <Cursor />
         </CartProvider>
       </body>
     </html>
