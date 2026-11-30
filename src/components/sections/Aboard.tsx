@@ -51,6 +51,7 @@ export const CASES: Case[] = [
     d: "A pair either side of the wheel.",
     img: "/svela/m/helm-pair.jpg",
     pos: "50% 55%",
+    fit: "contain",
     color: "#151E2B",
     alt: "Two lanterns lit on the winches either side of the twin wheels at blue hour",
   },
