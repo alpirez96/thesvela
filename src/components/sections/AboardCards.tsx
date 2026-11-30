@@ -127,17 +127,14 @@ export function AboardCards() {
                 onClick={() => go(k)}
                 aria-expanded={open}
                 aria-controls={`xc-body-${k}`}
-                aria-label={`${pad(k + 1)} · ${name}`}
+                aria-label={name}
               >
-                <span className="xc__tab-num">{pad(k + 1)}</span>
                 <span className="xc__tab-name">{c.cat}</span>
               </button>
 
               <div id={`xc-body-${k}`} className="xc__body" hidden={!open}>
                 <span className="xc__rule" aria-hidden="true" />
-                <span className="xc__cat">
-                  {pad(k + 1)} · {c.cat}
-                </span>
+                <span className="xc__cat">{c.cat}</span>
                 <h3 className="xc__name">{c.t}</h3>
                 <p className="xc__desc">{c.d}</p>
                 <ReserveButton className="sv-btn sv-btn--outline xc__reserve" label={`Reserve the lantern — ${name.toLowerCase()}`}>
