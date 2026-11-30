@@ -105,19 +105,23 @@ export function AboardCards() {
               style={{ "--d": `${k * 90}ms`, "--tint": c.color } as React.CSSProperties}
               onMouseEnter={() => onHover(k)}
             >
-              {/* Whole-frame photos: blurred cover behind, the full frame on top once open */}
-              <Image
-                src={c.img}
-                alt={c.fit === "contain" ? "" : c.alt}
-                aria-hidden={c.fit === "contain" ? true : undefined}
-                fill
-                sizes="(max-width: 767px) 100vw, 70vw"
-                className={c.fit === "contain" ? "xc__img xc__img--back" : "xc__img"}
-                style={{ objectPosition: c.pos }}
-              />
-              {c.fit === "contain" && (
-                <Image src={c.img} alt={c.alt} fill sizes="(max-width: 767px) 100vw, 40vw" className="xc__img xc__img--whole" style={{ objectPosition: c.pos }} />
-              )}
+              {/* The photo frame keeps the open card's size while the card widens,
+                  so the photo is only revealed, never resized mid-animation. */}
+              <div className="xc__frame">
+                {/* Whole-frame photos: cropped cover while closed, the full frame fades in once open */}
+                <Image
+                  src={c.img}
+                  alt={c.fit === "contain" ? "" : c.alt}
+                  aria-hidden={c.fit === "contain" ? true : undefined}
+                  fill
+                  sizes="(max-width: 767px) 100vw, 70vw"
+                  className={c.fit === "contain" ? "xc__img xc__img--back" : "xc__img"}
+                  style={{ objectPosition: c.pos }}
+                />
+                {c.fit === "contain" && (
+                  <Image src={c.img} alt={c.alt} fill sizes="(max-width: 767px) 100vw, 40vw" className="xc__img xc__img--whole" style={{ objectPosition: c.pos }} />
+                )}
+              </div>
               <span className="xc__shade" aria-hidden="true" />
 
               <button

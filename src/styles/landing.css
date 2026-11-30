@@ -940,10 +940,24 @@
   padding-bottom: clamp(80px, 12vh, 140px);
 }
 .xc {
+  --xc-gap: clamp(8px, 0.9vw, 14px);
+  /* Width of the open card: row width minus gaps, × 6.5 / (6.5 + 4) */
+  --xc-open: calc((100vw - 2 * var(--gutter) - 4 * var(--xc-gap)) * 0.619);
   margin: clamp(32px, 5vh, 52px) var(--gutter) 0;
   height: clamp(520px, 74vh, 820px);
   display: flex;
-  gap: clamp(8px, 0.9vw, 14px);
+  gap: var(--xc-gap);
+}
+/* Fixed-size photo frame centred in the card: widening the card only
+   reveals more of it, so no image is rescaled or repainted per frame. */
+.xc__frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: var(--xc-open);
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
 }
 .xc__card {
   position: relative;
@@ -1134,6 +1148,14 @@
   }
   .xc__card[data-open] {
     height: min(132vw, 600px);
+  }
+  .xc__frame {
+    left: 0;
+    width: 100%;
+    top: 50%;
+    bottom: auto;
+    height: min(132vw, 600px);
+    transform: translate3d(0, -50%, 0);
   }
   .xc__tab {
     flex-direction: row;
